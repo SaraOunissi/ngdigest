@@ -23,7 +23,7 @@ export const JOBS_DATA: readonly Job[] = [
       "Node.js"
     ],
     "url": "https://jobs.lever.co/viabill/db393d02-e09b-4abc-a3d2-94e411e74618",
-    "scannedAt": "2026-11-02",
+    "scannedAt": "2026-11-20",
     "status": "active",
     "tags": [
       "angular",
@@ -58,7 +58,7 @@ export const JOBS_DATA: readonly Job[] = [
       "DevRel"
     ],
     "url": "https://serpapi.com/careers/french-developer-advocate",
-    "scannedAt": "2026-11-02",
+    "scannedAt": "2026-11-20",
     "status": "active",
     "tags": [
       "devrel",
@@ -93,7 +93,7 @@ export const JOBS_DATA: readonly Job[] = [
       "DevRel"
     ],
     "url": "https://serpapi.com/careers/javascript-developer-advocate",
-    "scannedAt": "2026-11-02",
+    "scannedAt": "2026-11-20",
     "status": "active",
     "tags": [
       "devrel",
@@ -129,8 +129,8 @@ export const JOBS_DATA: readonly Job[] = [
       "Jest",
       "GCP"
     ],
-    "url": "https://careers.dougs.fr/jobs/8607485-senior-software-engineer-squad-portail-facturation-h-f",
-    "scannedAt": "2026-11-02",
+    "url": "https://careers.dougs.fr/jobs/8717056-senior-software-engineer-squad-portail-facturation-h-f",
+    "scannedAt": "2026-11-20",
     "status": "active",
     "tags": [
       "angular",
@@ -167,7 +167,7 @@ export const JOBS_DATA: readonly Job[] = [
       "AWS"
     ],
     "url": "https://n2jsoft.recruitee.com/o/developpeur-fullstack-confirme-hf-c-net-angular-12",
-    "scannedAt": "2026-11-02",
+    "scannedAt": "2026-11-20",
     "status": "active",
     "tags": [
       "angular",
@@ -242,7 +242,7 @@ export const JOBS_DATA: readonly Job[] = [
     ],
     "url": "https://www.hellowork.com/fr-fr/emplois/84791957.html",
     "scannedAt": "2026-11-02",
-    "status": "active",
+    "status": "expired",
     "tags": [
       "angular",
       "remote-france",
