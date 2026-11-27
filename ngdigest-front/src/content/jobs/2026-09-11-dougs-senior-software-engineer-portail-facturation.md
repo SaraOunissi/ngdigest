@@ -20,7 +20,7 @@ stack:
   - Jest
   - GCP
 url: "https://careers.dougs.fr/jobs/8717056-senior-software-engineer-squad-portail-facturation-h-f"
-scannedAt: 2026-11-20
+scannedAt: 2026-11-27
 status: active
 tags:
   - angular
