@@ -4,6 +4,10 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Observatoire : snapshot de décembre 2026 — 2 décembre 2026
+
+Données seules (allowlist kind observatoire) : relevés Free-Work et Malt du 01/12/2026, Angular 369 / React 288 / Vue 189 / Svelte 5 sur 1 634 offres front, TJM Malt 535 €.
+
 ## Offres /jobs : revérification du 27/11/2026 — publication du 2 décembre 2026
 
 Données seules (allowlist kind jobs) : board revérifié les 20/11 et 27/11, ajout de l'offre Dougs Squad Comptabilité, Recrulab expirée. 6 actives, 7 archivées. Publication bloquée depuis le 20/11 (publish-queue.ps1 à l'arrêt), poussée depuis une session Claude avec accès GitHub.
@@ -11,6 +15,11 @@ Données seules (allowlist kind jobs) : board revérifié les 20/11 et 27/11, aj
 ## Dépendances : failles hautes et critiques levées — 2 décembre 2026
 
 Le contrôle Dependency Audit était rouge et bloquait toute fusion automatique. Nouvelles alertes : `cross-spawn` (critique), `tar` <= 8.0.1, `ws`, `mongoose` selon les dossiers. Correctif sans changement de version majeure des dépendances directes : `npm audit fix` sur les lockfiles et override `tar` 8.0.5 (outillage `.engineering` resynchronisé depuis la source canonique `D:/dev/_state/engineering`, empreintes `tooling-lock.json` recalculées). `npm audit --audit-level=high` : 0 haute, 0 critique sur chaque dossier. Les alertes modérées restantes ne bloquent pas le contrôle.
+
+## Titres des fiches offre distincts en FR et en EN — 16 novembre 2026 (branche `fix/titres-offres-fr-en`)
+
+Relevé par le gardien de prod (contrôle des sitemaps du 16/11) : `/fr/jobs/aircall-frontend-remote-france` et `/en/jobs/aircall-frontend-remote-france` avaient le même `<title>`. Le titre et la description de `JobDetailComponent` ne dépendaient pas de la langue. Correctif : `job-detail-seo.ts` (titre « Offre Angular chez … » / « Angular job at … », accroche EN quand elle existe) et son test. Fiche : [docs/incidents/2026-11-16-titres-offres-fr-en.md](docs/incidents/2026-11-16-titres-offres-fr-en.md).
+Vérifié en local : `ng test` 233/233, lint, build dev + prérendu (titres FR/EN distincts dans le HTML). Non vérifié en production. Reste : la fiche Aircall n'a pas d'accroche EN, sa description EN reste en français.
 
 ## Alertes Search Console : données structurées et canoniques — 5 novembre 2026 (branche `fix/gsc-donnees-structurees-2026-11-05`, PR #26)
 
