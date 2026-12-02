@@ -851,5 +851,117 @@ export const OBSERVATOIRE_2026_11: ObservatoireSnapshot = {
   ],
 };
 
+const FREE_WORK_DEC: Kpi['source'] = {
+  label: 'Free-Work — offres par tag (relevé direct)',
+  date: '01/12/2026',
+  url: 'https://www.free-work.com/fr/tech-it/jobs/angular',
+};
+
+const MALT_FRONT_DEC: Kpi['source'] = {
+  label: 'Malt Baromètre front-end 2026',
+  date: '01/12/2026',
+  url: 'https://www.malt.fr/t/barometre-tarifs/tech/developpeur-frontend',
+};
+
+const NOV_TECHNOS: ChartMetric = fromSnapshot(OBSERVATOIRE_2026_11.charts, 'technos', '2026-11');
+const NOV_SALARY: ChartMetric = fromSnapshot(OBSERVATOIRE_2026_11.charts, 'salary', '2026-11');
+const DEC_NEXT_POINT: Record<string, number> = { angular: 22.6, react: 17.6, vue: 11.6, svelte: 0.3 };
+
+/**
+ * Observatoire — snapshot 2026-12 (5th point of the series).
+ *
+ * Source of truth: `_drafts/observatoire-snapshots/SNAPSHOT-2026-12.md`
+ * (direct Free-Work and Malt readings of 2026-12-01).
+ * Not published: the Coface AI study (read through the press only), the Paris split
+ * (not re-read), the fullstack share and the remote-work filter (not re-run on 01/12).
+ */
+export const OBSERVATOIRE_2026_12: ObservatoireSnapshot = {
+  ...OBSERVATOIRE_2026_11,
+  meta: {
+    id: '2026-12',
+    collected: '2026-12-01',
+    baseline: false,
+    label: { fr: 'Snapshot · décembre 2026', en: 'Snapshot · December 2026' },
+    updated: { fr: 'Mis à jour chaque mois', en: 'Updated every month' },
+  },
+  kpis: [
+    {
+      id: 'angular-share-fr',
+      status: 'published',
+      value: { fr: '22,6 %', en: '22.6%' },
+      label: {
+        fr: 'des offres front FR sur le tag Angular de Free-Work',
+        en: 'of French front-end ads on Free-Work’s Angular tag',
+      },
+      angle: {
+        fr: 'Angular reste devant React (17,6 %), mais l’écart se resserre : 1,28 offre Angular pour une React le 1er décembre, contre 1,36 un mois plus tôt.',
+        en: 'Angular stays ahead of React (17.6%), but the gap narrows: 1.28 Angular ads per React ad on 1 December, vs 1.36 a month earlier.',
+      },
+      source: FREE_WORK_DEC,
+    },
+    ...OBSERVATOIRE_2026_11.kpis.slice(1).map((kpi) =>
+      kpi.id === 'tjm-front'
+        ? {
+            ...kpi,
+            value: { fr: '535 €', en: '€535' },
+            angle: {
+              fr: 'Relevé du 1er décembre : 535 € en moyenne, junior à 300 €. Toutes les tranches bougent d’un euro au plus.',
+              en: 'Checked on 1 December: €535 on average, juniors €300. Every band moves by one euro at most.',
+            },
+            source: MALT_FRONT_DEC,
+          }
+        : kpi
+    ),
+  ],
+  charts: [
+    {
+      ...NOV_TECHNOS,
+      angle: {
+        fr: 'Six relevés, même classement : Angular, React, Vue, Svelte. Le 1er décembre, 369 offres Angular contre 288 React (ratio 1,28).',
+        en: 'Six readings, same ranking: Angular, React, Vue, Svelte. On 1 December, 369 Angular ads vs 288 React (ratio 1.28).',
+      },
+      note: {
+        fr: 'Compteurs des pages tag Free-Work le 01/12/2026, en part de la catégorie front (1 634 offres, contre 1 760 un mois plus tôt). Tags qui peuvent se recouvrir ; un seul jobboard.',
+        en: 'Free-Work tag-page counters on 01/12/2026, as a share of the front-end category (1,634 ads, vs 1,760 a month earlier). Tags may overlap; a single job board.',
+      },
+      series: (NOV_TECHNOS.series ?? []).map((serie) => ({
+        ...serie,
+        points: [...serie.points, { t: '2026-12', v: DEC_NEXT_POINT[serie.key] ?? null }],
+      })),
+      source: FREE_WORK_DEC,
+    },
+    ...OBSERVATOIRE_2026_11.charts.slice(1).map((chart) =>
+      chart.id === 'salary'
+        ? {
+            ...NOV_SALARY,
+            avg: 535,
+            angle: {
+              fr: 'Au 1er décembre, le TJM moyen des profils expérimentés est à 535 €. Malt affiche 18 273 profils front ; la tranche 15 ans et plus est à 579 €.',
+              en: 'On 1 December, experienced profiles average €535/day. Malt lists 18,273 front-end profiles; the 15+ years band is €579.',
+            },
+            note: {
+              fr: 'Relevé direct du 01/12/2026. Moyennes Malt, pas des médianes ni des tarifs de missions signées. La moyenne principale porte sur les profils expérimentés actifs sur les 3 derniers mois.',
+              en: 'Direct reading on 01/12/2026. Malt averages, not medians or signed-contract rates. The headline average covers experienced profiles active in the last 3 months.',
+            },
+            bars: [
+              { key: 's1', label: { fr: '0–2 ans', en: '0–2 yrs' }, value: 300 },
+              { key: 's2', label: { fr: '3–7 ans', en: '3–7 yrs' }, value: 407 },
+              { key: 's3', label: { fr: '8–15 ans', en: '8–15 yrs' }, value: 535 },
+              { key: 's4', label: { fr: '15 ans +', en: '15 yrs +' }, value: 579 },
+            ],
+            source: MALT_FRONT_DEC,
+          }
+        : chart
+    ),
+  ],
+  sources: [
+    FREE_WORK_DEC,
+    MALT_FRONT_DEC,
+    ...OBSERVATOIRE_2026_11.sources.filter(
+      (source) => source !== FREE_WORK_NOV && source !== MALT_FRONT_NOV
+    ),
+  ],
+};
+
 /** The snapshot rendered by /carriere/observatoire — always the latest one. */
-export const OBSERVATOIRE_LATEST: ObservatoireSnapshot = OBSERVATOIRE_2026_11;
+export const OBSERVATOIRE_LATEST: ObservatoireSnapshot = OBSERVATOIRE_2026_12;
