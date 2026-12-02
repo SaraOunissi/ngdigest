@@ -4,6 +4,10 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Dépendances : failles hautes et critiques levées — 2 décembre 2026
+
+Le contrôle Dependency Audit était rouge et bloquait toute fusion automatique. Nouvelles alertes : `cross-spawn` (critique), `tar` <= 8.0.1, `ws`, `mongoose` selon les dossiers. Correctif sans changement de version majeure des dépendances directes : `npm audit fix` sur les lockfiles et override `tar` 8.0.5 (outillage `.engineering` resynchronisé depuis la source canonique `D:/dev/_state/engineering`, empreintes `tooling-lock.json` recalculées). `npm audit --audit-level=high` : 0 haute, 0 critique sur chaque dossier. Les alertes modérées restantes ne bloquent pas le contrôle.
+
 ## Alertes Search Console : données structurées et canoniques — 5 novembre 2026 (branche `fix/gsc-donnees-structurees-2026-11-05`, PR #26)
 
 Mails Search Console du 02/11 (Ensembles de données : `license` manquant) et du 05/11 (Questions/Réponses : 1 critique `answerCount`, 7 non critiques).
