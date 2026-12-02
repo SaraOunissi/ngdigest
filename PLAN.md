@@ -4,6 +4,10 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Offres /jobs : revérification du 27/11/2026 — publication du 2 décembre 2026
+
+Données seules (allowlist kind jobs) : board revérifié les 20/11 et 27/11, ajout de l'offre Dougs Squad Comptabilité, Recrulab expirée. 6 actives, 7 archivées. Publication bloquée depuis le 20/11 (publish-queue.ps1 à l'arrêt), poussée depuis une session Claude avec accès GitHub.
+
 ## Dépendances : failles hautes et critiques levées — 2 décembre 2026
 
 Le contrôle Dependency Audit était rouge et bloquait toute fusion automatique. Nouvelles alertes : `cross-spawn` (critique), `tar` <= 8.0.1, `ws`, `mongoose` selon les dossiers. Correctif sans changement de version majeure des dépendances directes : `npm audit fix` sur les lockfiles et override `tar` 8.0.5 (outillage `.engineering` resynchronisé depuis la source canonique `D:/dev/_state/engineering`, empreintes `tooling-lock.json` recalculées). `npm audit --audit-level=high` : 0 haute, 0 critique sur chaque dossier. Les alertes modérées restantes ne bloquent pas le contrôle.
