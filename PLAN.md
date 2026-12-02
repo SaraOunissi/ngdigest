@@ -12,6 +12,11 @@ Données seules (allowlist kind observatoire) : relevés Free-Work et Malt du 01
 
 Le contrôle Dependency Audit était rouge et bloquait toute fusion automatique. Nouvelles alertes : `cross-spawn` (critique), `tar` <= 8.0.1, `ws`, `mongoose` selon les dossiers. Correctif sans changement de version majeure des dépendances directes : `npm audit fix` sur les lockfiles et override `tar` 8.0.5 (outillage `.engineering` resynchronisé depuis la source canonique `D:/dev/_state/engineering`, empreintes `tooling-lock.json` recalculées). `npm audit --audit-level=high` : 0 haute, 0 critique sur chaque dossier. Les alertes modérées restantes ne bloquent pas le contrôle.
 
+## Titres des fiches offre distincts en FR et en EN — 16 novembre 2026 (branche `fix/titres-offres-fr-en`)
+
+Relevé par le gardien de prod (contrôle des sitemaps du 16/11) : `/fr/jobs/aircall-frontend-remote-france` et `/en/jobs/aircall-frontend-remote-france` avaient le même `<title>`. Le titre et la description de `JobDetailComponent` ne dépendaient pas de la langue. Correctif : `job-detail-seo.ts` (titre « Offre Angular chez … » / « Angular job at … », accroche EN quand elle existe) et son test. Fiche : [docs/incidents/2026-11-16-titres-offres-fr-en.md](docs/incidents/2026-11-16-titres-offres-fr-en.md).
+Vérifié en local : `ng test` 233/233, lint, build dev + prérendu (titres FR/EN distincts dans le HTML). Non vérifié en production. Reste : la fiche Aircall n'a pas d'accroche EN, sa description EN reste en français.
+
 ## Alertes Search Console : données structurées et canoniques — 5 novembre 2026 (branche `fix/gsc-donnees-structurees-2026-11-05`, PR #26)
 
 Mails Search Console du 02/11 (Ensembles de données : `license` manquant) et du 05/11 (Questions/Réponses : 1 critique `answerCount`, 7 non critiques).
