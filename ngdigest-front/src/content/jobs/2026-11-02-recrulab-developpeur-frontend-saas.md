@@ -22,7 +22,7 @@ stack:
   - Kubernetes
 url: "https://www.hellowork.com/fr-fr/emplois/84791957.html"
 scannedAt: 2026-11-02
-status: active
+status: expired
 tags:
   - angular
   - remote-france

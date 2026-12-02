@@ -23,7 +23,7 @@ export const JOBS_DATA: readonly Job[] = [
       "Node.js"
     ],
     "url": "https://jobs.lever.co/viabill/db393d02-e09b-4abc-a3d2-94e411e74618",
-    "scannedAt": "2026-11-02",
+    "scannedAt": "2026-11-27",
     "status": "active",
     "tags": [
       "angular",
@@ -58,7 +58,7 @@ export const JOBS_DATA: readonly Job[] = [
       "DevRel"
     ],
     "url": "https://serpapi.com/careers/french-developer-advocate",
-    "scannedAt": "2026-11-02",
+    "scannedAt": "2026-11-27",
     "status": "active",
     "tags": [
       "devrel",
@@ -93,7 +93,7 @@ export const JOBS_DATA: readonly Job[] = [
       "DevRel"
     ],
     "url": "https://serpapi.com/careers/javascript-developer-advocate",
-    "scannedAt": "2026-11-02",
+    "scannedAt": "2026-11-27",
     "status": "active",
     "tags": [
       "devrel",
@@ -129,8 +129,8 @@ export const JOBS_DATA: readonly Job[] = [
       "Jest",
       "GCP"
     ],
-    "url": "https://careers.dougs.fr/jobs/8607485-senior-software-engineer-squad-portail-facturation-h-f",
-    "scannedAt": "2026-11-02",
+    "url": "https://careers.dougs.fr/jobs/8717056-senior-software-engineer-squad-portail-facturation-h-f",
+    "scannedAt": "2026-11-27",
     "status": "active",
     "tags": [
       "angular",
@@ -167,7 +167,7 @@ export const JOBS_DATA: readonly Job[] = [
       "AWS"
     ],
     "url": "https://n2jsoft.recruitee.com/o/developpeur-fullstack-confirme-hf-c-net-angular-12",
-    "scannedAt": "2026-11-02",
+    "scannedAt": "2026-11-27",
     "status": "active",
     "tags": [
       "angular",
@@ -182,6 +182,42 @@ export const JOBS_DATA: readonly Job[] = [
     "editorialNoteEn": "N2JSoft builds N2F, an expense-report and supplier-invoice tool (20,000\ncustomers, 1 million users, 220 people including 45 in tech): a profitable\nproduct company, not a consultancy. The role is full-stack with a genuine\nfront-end half: « Front : Angular 16/21 », .NET 10 and C# on the back end,\nMSSQL, PostgreSQL and DynamoDB, on AWS, in a modular monolith. Requirements:\n3 years of .NET/C# and 2 years of Angular, so mid-level rather than senior.\nRemote is in writing: fully remote is possible, with one company-paid week on\nsite per quarter. Worth knowing: if you live within an hour of Montagnat (Ain,\nnear Lyon), the company expects one or two days a week on site. Posted pay:\n€40,000 – €50,000 gross per year. Process: a take-home test (7 days), a\none-hour code review, an interview with the CTO. The role is in French.\n",
     "locationEn": "France — fully remote, one week on site per quarter (Montagnat, Ain)",
     "salaryEn": "€40,000 – €50,000/year"
+  },
+  {
+    "slug": "dougs-software-engineer-fullstack-squad-comptabilite",
+    "title": "Software Engineer Fullstack, Squad Comptabilité",
+    "company": "Dougs",
+    "companyLogo": "",
+    "type": "CDI",
+    "remote": "100",
+    "zone": "FR",
+    "location": "France, 100 % à distance (bureaux à Bron, près de Lyon)",
+    "language": "fr",
+    "salary": "50 000 – 55 000 €/an",
+    "tjm": null,
+    "stack": [
+      "Angular",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "GCP"
+    ],
+    "url": "https://careers.dougs.fr/jobs/8786546-software-engineer-fullstack-squad-comptabilite-h-f",
+    "scannedAt": "2026-11-27",
+    "status": "active",
+    "tags": [
+      "angular",
+      "remote-france",
+      "salaire-affiche",
+      "nestjs",
+      "fintech"
+    ],
+    "editorialHook": "Nouvelle squad au cœur de la compta chez Dougs : CDI, 100 % télétravail, 50-55 k€ affichés, Angular au front et NestJS au back.",
+    "editorialNote": "Dougs (cabinet d'expertise comptable en ligne, produit développé en interne,\nplus de 40 000 clients) ouvre une nouvelle squad dans le domaine Compta Core.\nStack écrite dans l'annonce : NestJS et PostgreSQL côté back, Angular côté\nfront, cloud GCP, méthode inspirée de Shape Up. Statut sur la fiche :\n« Entièrement à distance », avec « en télétravail partiel ou à 100 %, tout est\npossible ». Rémunération affichée : 50 000 à 55 000 € par an en CDI.\nPrérequis : au moins 8 ans d'expérience web, Node.js/TypeScript et PostgreSQL\nsolides, une expérience récente de Senior ou Lead. Réserve honnête : le profil\ndemandé est fullstack à dominante Node, et la fourchette est serrée pour ce\nniveau d'expérience. Point fort : tu démarres une squad avec un PM, au contact\ndirect des comptables utilisateurs. Process : visio talent, team fit, test\ntechnique, débrief.\n",
+    "editorialHookEn": "A brand-new squad at the core of Dougs' accounting product: permanent contract, fully remote, €50-55k posted, Angular front end and NestJS back end.",
+    "editorialNoteEn": "Dougs (online accounting firm, product built in-house, 40,000+ clients) is\nopening a new squad in its Core Accounting domain. Stack stated in the posting:\nNestJS and PostgreSQL on the back end, Angular on the front end, GCP, and a\nShape Up-inspired method. Status on the posting: « fully remote », plus\n« partial or 100 % remote, anything is possible ». Posted pay: €50,000 to\n€55,000 a year, permanent contract. Requirements: at least 8 years of web\nexperience, solid Node.js/TypeScript and PostgreSQL, and recent Senior or Lead\nexperience. Honest caveat: the profile is fullstack with a Node focus, and the\nrange is tight for that level of experience. Upside: you start a squad with a\nPM, working directly with the accountants who use the product. Process: talent\ncall, team fit, technical test, debrief.\n",
+    "locationEn": "France, fully remote (offices in Bron, near Lyon)",
+    "salaryEn": "€50,000 – €55,000/year"
   },
   {
     "slug": "dougs-software-engineer-fullstack-cross-functional",
@@ -242,7 +278,7 @@ export const JOBS_DATA: readonly Job[] = [
     ],
     "url": "https://www.hellowork.com/fr-fr/emplois/84791957.html",
     "scannedAt": "2026-11-02",
-    "status": "active",
+    "status": "expired",
     "tags": [
       "angular",
       "remote-france",
