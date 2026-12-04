@@ -18,7 +18,7 @@ stack:
   - Documentation
   - DevRel
 url: "https://serpapi.com/careers/french-developer-advocate"
-scannedAt: 2026-11-27
+scannedAt: 2026-12-04
 status: active
 tags:
   - devrel

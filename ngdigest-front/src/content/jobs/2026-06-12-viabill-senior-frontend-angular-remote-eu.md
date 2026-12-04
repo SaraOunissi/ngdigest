@@ -20,7 +20,7 @@ stack:
   - Node.js
 url: "https://jobs.lever.co/viabill/db393d02-e09b-4abc-a3d2-94e411e74618"
 scannedAt: 2026-11-27
-status: active
+status: expired
 tags:
   - angular
   - remote-eu

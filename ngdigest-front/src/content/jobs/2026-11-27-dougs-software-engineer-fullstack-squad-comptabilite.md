@@ -20,7 +20,7 @@ stack:
   - GCP
 url: "https://careers.dougs.fr/jobs/8786546-software-engineer-fullstack-squad-comptabilite-h-f"
 scannedAt: 2026-11-27
-status: active
+status: expired
 tags:
   - angular
   - remote-france
