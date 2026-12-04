@@ -4,6 +4,10 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Offres /jobs : revérification du 04/12/2026 — 4 décembre 2026
+
+Données seules (allowlist kind jobs). Vivantes revérifiées le 04/12 : SerpApi FR, SerpApi JS, Dougs Portail Facturation. Passées en `expired` : ViaBill (absente de Lever), N2JSoft (Recruitee « offre supprimée »), Dougs Squad Comptabilité (« L'offre n'est plus disponible »). Aucun ajout. Board : 3 actives, 10 archivées.
+
 ## Observatoire : snapshot de décembre 2026 — 2 décembre 2026
 
 Données seules (allowlist kind observatoire) : relevés Free-Work et Malt du 01/12/2026, Angular 369 / React 288 / Vue 189 / Svelte 5 sur 1 634 offres front, TJM Malt 535 €.

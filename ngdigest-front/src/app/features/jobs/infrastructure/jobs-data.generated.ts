@@ -4,42 +4,6 @@ import type { Job } from '../domain/models/job.model';
 
 export const JOBS_DATA: readonly Job[] = [
   {
-    "slug": "viabill-senior-frontend-angular-remote-eu",
-    "title": "Senior Frontend Developer (Angular)",
-    "company": "ViaBill",
-    "companyLogo": "",
-    "type": "Freelance",
-    "remote": "100",
-    "zone": "EU",
-    "location": "Europe — 100 % remote, résidents UE uniquement",
-    "language": "en",
-    "salary": "Non communiqué (contrat B2B)",
-    "tjm": null,
-    "stack": [
-      "Angular",
-      "NgRx",
-      "TypeScript",
-      "Jest",
-      "Node.js"
-    ],
-    "url": "https://jobs.lever.co/viabill/db393d02-e09b-4abc-a3d2-94e411e74618",
-    "scannedAt": "2026-11-27",
-    "status": "active",
-    "tags": [
-      "angular",
-      "remote-eu",
-      "salaire-non-communique",
-      "fintech",
-      "ngrx"
-    ],
-    "editorialHook": "Du Angular 20 + NgRx pur, 100 % remote ouvert à toute l'UE, chez un pionnier du BNPL. Seule ombre : pas de salaire affiché.",
-    "editorialNote": "ViaBill est un pionnier danois du paiement fractionné (plus de 150 M$ de\ntransactions par an), avec une équipe entièrement distribuée. Le poste est du\nAngular moderne sans compromis : Angular 20+, NgRx complet, TypeScript strict,\nJest, plus des microservices Node.js/Express à posséder. L'annonce écrit\n« Fully remote - EU residents only ». Deux réserves : la fourchette n'est pas\naffichée (c'est l'exception assumée de ce board, étiquetée\n« salaire non communiqué »), et le formulaire demande des prétentions « in euros\non B2B contract » : pour un·e résident·e français·e, c'est du freelance. Le test\ntechnique évalue aussi un journal écrit de tes échanges avec l'IA.\n",
-    "editorialHookEn": "Pure Angular 20 + NgRx, fully remote across the EU, at a BNPL pioneer. The one catch: no posted salary.",
-    "editorialNoteEn": "ViaBill is a Danish buy-now-pay-later pioneer (over $150M in transactions a\nyear) with a fully distributed team. This is modern Angular with no compromise:\nAngular 20+, full NgRx, strict TypeScript, Jest, plus Node.js/Express\nmicroservices to own. The posting says « Fully remote - EU residents only ». Two\ncaveats: no posted range (the one deliberate exception on this board, tagged\n« salary not disclosed »), and the application form asks for expectations « in\neuros on B2B contract », so this is contractor work. The take-home test also\ngrades a written log of your AI interactions.\n",
-    "locationEn": "Europe — fully remote, EU residents only",
-    "salaryEn": "Not disclosed (B2B contract)"
-  },
-  {
     "slug": "serpapi-developer-advocate-french",
     "title": "Developer Advocate (francophone)",
     "company": "SerpApi",
@@ -58,7 +22,7 @@ export const JOBS_DATA: readonly Job[] = [
       "DevRel"
     ],
     "url": "https://serpapi.com/careers/french-developer-advocate",
-    "scannedAt": "2026-11-27",
+    "scannedAt": "2026-12-04",
     "status": "active",
     "tags": [
       "devrel",
@@ -93,7 +57,7 @@ export const JOBS_DATA: readonly Job[] = [
       "DevRel"
     ],
     "url": "https://serpapi.com/careers/javascript-developer-advocate",
-    "scannedAt": "2026-11-27",
+    "scannedAt": "2026-12-04",
     "status": "active",
     "tags": [
       "devrel",
@@ -130,7 +94,7 @@ export const JOBS_DATA: readonly Job[] = [
       "GCP"
     ],
     "url": "https://careers.dougs.fr/jobs/8717056-senior-software-engineer-squad-portail-facturation-h-f",
-    "scannedAt": "2026-11-27",
+    "scannedAt": "2026-12-04",
     "status": "active",
     "tags": [
       "angular",
@@ -145,6 +109,42 @@ export const JOBS_DATA: readonly Job[] = [
     "editorialNoteEn": "Dougs is a new-generation French accounting firm (450 people including 90+\nengineers, 43,000 business clients) that builds its own app in-house: a product\ncompany, not a consultancy. The listing says « Entièrement à distance » (fully\nremote), with office, partial or full remote all possible and one team\ngathering per quarter in Bron. The role is full-stack with a genuine front-end\nhalf (Angular on the front, NestJS/PostgreSQL on the back) and the squad\nincludes a dedicated front-end expert. The subject: France's e-invoicing\nreform, so regulated product work. Requirements: 5 years full-stack, solid\nNestJS/TypeScript, PostgreSQL, comfortable in Angular, tests non-negotiable,\nDDD welcome. Posted pay: €50,000 – €55,000 per year. Process: two video calls,\na take-home test, a debrief with the team. The role is in French.\n",
     "locationEn": "France — fully remote (offices in Bron, near Lyon)",
     "salaryEn": "€50,000 – €55,000/year"
+  },
+  {
+    "slug": "viabill-senior-frontend-angular-remote-eu",
+    "title": "Senior Frontend Developer (Angular)",
+    "company": "ViaBill",
+    "companyLogo": "",
+    "type": "Freelance",
+    "remote": "100",
+    "zone": "EU",
+    "location": "Europe — 100 % remote, résidents UE uniquement",
+    "language": "en",
+    "salary": "Non communiqué (contrat B2B)",
+    "tjm": null,
+    "stack": [
+      "Angular",
+      "NgRx",
+      "TypeScript",
+      "Jest",
+      "Node.js"
+    ],
+    "url": "https://jobs.lever.co/viabill/db393d02-e09b-4abc-a3d2-94e411e74618",
+    "scannedAt": "2026-11-27",
+    "status": "expired",
+    "tags": [
+      "angular",
+      "remote-eu",
+      "salaire-non-communique",
+      "fintech",
+      "ngrx"
+    ],
+    "editorialHook": "Du Angular 20 + NgRx pur, 100 % remote ouvert à toute l'UE, chez un pionnier du BNPL. Seule ombre : pas de salaire affiché.",
+    "editorialNote": "ViaBill est un pionnier danois du paiement fractionné (plus de 150 M$ de\ntransactions par an), avec une équipe entièrement distribuée. Le poste est du\nAngular moderne sans compromis : Angular 20+, NgRx complet, TypeScript strict,\nJest, plus des microservices Node.js/Express à posséder. L'annonce écrit\n« Fully remote - EU residents only ». Deux réserves : la fourchette n'est pas\naffichée (c'est l'exception assumée de ce board, étiquetée\n« salaire non communiqué »), et le formulaire demande des prétentions « in euros\non B2B contract » : pour un·e résident·e français·e, c'est du freelance. Le test\ntechnique évalue aussi un journal écrit de tes échanges avec l'IA.\n",
+    "editorialHookEn": "Pure Angular 20 + NgRx, fully remote across the EU, at a BNPL pioneer. The one catch: no posted salary.",
+    "editorialNoteEn": "ViaBill is a Danish buy-now-pay-later pioneer (over $150M in transactions a\nyear) with a fully distributed team. This is modern Angular with no compromise:\nAngular 20+, full NgRx, strict TypeScript, Jest, plus Node.js/Express\nmicroservices to own. The posting says « Fully remote - EU residents only ». Two\ncaveats: no posted range (the one deliberate exception on this board, tagged\n« salary not disclosed »), and the application form asks for expectations « in\neuros on B2B contract », so this is contractor work. The take-home test also\ngrades a written log of your AI interactions.\n",
+    "locationEn": "Europe — fully remote, EU residents only",
+    "salaryEn": "Not disclosed (B2B contract)"
   },
   {
     "slug": "n2jsoft-developpeur-fullstack-confirme-dotnet-angular",
@@ -168,7 +168,7 @@ export const JOBS_DATA: readonly Job[] = [
     ],
     "url": "https://n2jsoft.recruitee.com/o/developpeur-fullstack-confirme-hf-c-net-angular-12",
     "scannedAt": "2026-11-27",
-    "status": "active",
+    "status": "expired",
     "tags": [
       "angular",
       "remote-france",
@@ -204,7 +204,7 @@ export const JOBS_DATA: readonly Job[] = [
     ],
     "url": "https://careers.dougs.fr/jobs/8786546-software-engineer-fullstack-squad-comptabilite-h-f",
     "scannedAt": "2026-11-27",
-    "status": "active",
+    "status": "expired",
     "tags": [
       "angular",
       "remote-france",

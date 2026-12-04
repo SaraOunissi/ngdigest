@@ -21,7 +21,7 @@ stack:
   - AWS
 url: "https://n2jsoft.recruitee.com/o/developpeur-fullstack-confirme-hf-c-net-angular-12"
 scannedAt: 2026-11-27
-status: active
+status: expired
 tags:
   - angular
   - remote-france
