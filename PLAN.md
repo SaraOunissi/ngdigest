@@ -4,6 +4,15 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Gardien de prod — 7 décembre 2026 : flux RSS angulardev.fr en 404 (docs)
+
+Panne : `RSS [angulardev.fr]: failed — Error: Status code 404` à chaque passage de
+l'agrégateur depuis au moins le 30/11/2026 (logs Railway). L'URL `https://angulardev.fr/feed/`
+avait été devinée à l'ajout. Impact faible (une source sur la liste, les autres flux
+passent). Aucun code modifié, aucun test lancé (documentation seule).
+Fiche : [docs/incidents/2026-12-07-flux-rss-angulardev-404.md](docs/incidents/2026-12-07-flux-rss-angulardev-404.md).
+Prochaine action : trouver le vrai flux sur angulardev.fr, sinon retirer l'entrée.
+
 ## Offres /jobs : revérification du 04/12/2026 — 4 décembre 2026
 
 Données seules (allowlist kind jobs). Vivantes revérifiées le 04/12 : SerpApi FR, SerpApi JS, Dougs Portail Facturation. Passées en `expired` : ViaBill (absente de Lever), N2JSoft (Recruitee « offre supprimée »), Dougs Squad Comptabilité (« L'offre n'est plus disponible »). Aucun ajout. Board : 3 actives, 10 archivées.
