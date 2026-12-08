@@ -4,6 +4,19 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Gardien de prod — 8 décembre 2026 : outil versions Angular, dates périmées au prérendu (fix)
+
+Panne : le HTML prérendu de `/fr/outils/support-versions-angular` et `/en/tools/angular-version-support`
+(build de production du 07/12/2026) annonçait encore « Angular 20 est en LTS jusqu'au 28 novembre 2026.
+Encore 25 jours » : les statuts étaient calculés à la date de collecte des données (`fetchedAt`,
+03/11/2026), pas à la date du build. Google et les aperçus sociaux (sans JS) lisaient une version déjà
+en fin de vie comme supportée ; le navigateur, lui, recalcule à la vraie date.
+Correctif : date de référence initiale = date du build (`isoToday(new Date())`), toujours remplacée par
+la date du jour dans le navigateur. Test ajouté (rouge avant, vert après) ; suite Vitest frontend 239/239.
+Fiche : [docs/incidents/2026-12-08-outil-versions-angular-date-prerendu.md](docs/incidents/2026-12-08-outil-versions-angular-date-prerendu.md).
+Reste ouvert : `fetchedAt` toujours au 03/11/2026, le générateur `generate-angular-releases.mjs` (hook
+`prebuild`) ne semble pas tourner dans le build Vercel (aucune trace dans le journal du 07/12).
+
 ## Gardien de prod — 7 décembre 2026 : flux RSS angulardev.fr en 404 (docs)
 
 Panne : `RSS [angulardev.fr]: failed — Error: Status code 404` à chaque passage de
