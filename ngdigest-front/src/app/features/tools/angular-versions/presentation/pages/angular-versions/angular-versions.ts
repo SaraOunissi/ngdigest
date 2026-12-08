@@ -95,8 +95,13 @@ export class AngularVersionsComponent {
   protected readonly data = ANGULAR_RELEASES_DATA;
   protected readonly lang = this.languageService.lang;
 
-  /** Date de référence : celle des données au prérendu, puis la vraie date une fois la page affichée. */
-  protected readonly today = signal(this.data.fetchedAt);
+  /**
+   * Date de référence : la date du build au prérendu (ce que lisent Google et les aperçus
+   * sociaux), puis la vraie date une fois la page affichée. La date de collecte des données
+   * (`data.fetchedAt`) peut être bien plus ancienne : le prérendu annonçait encore des jours
+   * de support pour une version déjà en fin de vie.
+   */
+  protected readonly today = signal(isoToday(new Date()));
   private readonly chosenMajor = signal<number | null>(null);
   protected readonly pasteValue = signal('');
   protected readonly pasteError = signal(false);

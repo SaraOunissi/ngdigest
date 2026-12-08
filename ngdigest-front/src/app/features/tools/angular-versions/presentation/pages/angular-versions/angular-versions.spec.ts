@@ -28,6 +28,28 @@ describe('AngularVersionsComponent', () => {
     return { element: fixture.nativeElement as HTMLElement, detect };
   }
 
+  it('prérend les statuts à la date du build, pas à la date de collecte des données', async () => {
+    // Arrange : build le 08/12/2026, données relevées le 03/11/2026 (LTS d'Angular 20 finie le 28/11).
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-08T05:00:00Z'));
+    try {
+      await TestBed.configureTestingModule({
+        imports: [AngularVersionsComponent],
+        providers: [provideRouter([]), provideTranslateService({ fallbackLang: 'fr' })],
+      }).compileComponents();
+
+      // Act : état initial, celui que le prérendu écrit dans le HTML (avant afterNextRender).
+      const component = TestBed.createComponent(AngularVersionsComponent).componentInstance as unknown as {
+        today: () => string;
+      };
+
+      // Assert
+      expect(component.today()).toBe('2026-12-08');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('affiche un résultat, le calendrier et la FAQ dès le rendu', async () => {
     const { element } = await render();
 
