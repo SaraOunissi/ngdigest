@@ -32,7 +32,7 @@ const ANGULAR_ECOSYSTEM_RE =
  * These provide accurate publication dates unlike Google Search indexing.
  * Add new feeds here as you discover them — failed feeds are skipped silently.
  */
-const RSS_FEEDS: readonly RssFeedConfig[] = [
+export const RSS_FEEDS: readonly RssFeedConfig[] = [
   // Angular official
   {
     url: 'https://blog.angular.dev/feed',
@@ -77,11 +77,11 @@ const RSS_FEEDS: readonly RssFeedConfig[] = [
     language: 'fr',
     titleFilter: ANGULAR_ECOSYSTEM_RE,
   },
-  // angulardev.fr — 100% Angular, WordPress /feed/ pattern guessed.
-  // Homepage returns 429 anti-bot from our IP, so unverifiable from local.
-  // If the URL is wrong or blocked in prod, Promise.allSettled drops it silently.
+  // angulardev.fr — 100% Angular, articles in French. Feed declared by the
+  // homepage (<link rel="alternate" type="application/rss+xml">), checked on
+  // 2026-12-11: /rss.xml answers 200 with 20 items; the old guessed /feed/ was 404.
   {
-    url: 'https://angulardev.fr/feed/',
+    url: 'https://angulardev.fr/rss.xml',
     source: 'angulardev.fr',
     language: 'fr',
   },

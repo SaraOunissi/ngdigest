@@ -4,6 +4,15 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Flux RSS angulardev.fr — 11 décembre 2026 (branche `worker/2026-12-11-rss-angulardev`)
+
+Demande de Sara du 11/12. Le flux déclaré par la page d'accueil est `https://angulardev.fr/rss.xml`
+(200, 20 articles, dernier du 28/07/2026) ; l'ancienne URL devinée `/feed/` répondait 404
+depuis au moins le 30/11. URL corrigée dans `RSS_FEEDS`, désormais exporté pour le test
+`rss.fetcher.spec.ts` (URL angulardev, sources uniques en https).
+Vérifié en local : lint back, jest 86/86, `nest build`. Non vérifié : passage réel de
+l'agrégateur en production. Fiche : [docs/incidents/2026-12-07-flux-rss-angulardev-404.md](docs/incidents/2026-12-07-flux-rss-angulardev-404.md).
+
 ## Build Vercel : le hook `prebuild` ne tournait pas — 11 décembre 2026 (branche `worker/2026-12-11-vercel-prebuild`)
 
 Cause du `fetchedAt` bloqué au 03/11/2026 : le preset Angular de Vercel lance `ng build`, pas
@@ -38,7 +47,7 @@ l'agrégateur depuis au moins le 30/11/2026 (logs Railway). L'URL `https://angul
 avait été devinée à l'ajout. Impact faible (une source sur la liste, les autres flux
 passent). Aucun code modifié, aucun test lancé (documentation seule).
 Fiche : [docs/incidents/2026-12-07-flux-rss-angulardev-404.md](docs/incidents/2026-12-07-flux-rss-angulardev-404.md).
-Prochaine action : trouver le vrai flux sur angulardev.fr, sinon retirer l'entrée.
+Résolu le 11/12 (section ci-dessus).
 
 ## Offres /jobs : revérification du 11/12/2026 — 11 décembre 2026
 
