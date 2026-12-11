@@ -40,6 +40,10 @@ passent). Aucun code modifié, aucun test lancé (documentation seule).
 Fiche : [docs/incidents/2026-12-07-flux-rss-angulardev-404.md](docs/incidents/2026-12-07-flux-rss-angulardev-404.md).
 Prochaine action : trouver le vrai flux sur angulardev.fr, sinon retirer l'entrée.
 
+## Offres /jobs : revérification du 11/12/2026 — 11 décembre 2026
+
+Données seules (allowlist kind jobs). Vivantes revérifiées le 11/12 : SerpApi FR, SerpApi JS. Passée en `expired` : Dougs Portail Facturation (8717056, « L'offre n'est plus disponible », absente de careers.dougs.fr/jobs). Aucun ajout. Board : 2 actives, 11 archivées.
+
 ## Offres /jobs : revérification du 04/12/2026 — 4 décembre 2026
 
 Données seules (allowlist kind jobs). Vivantes revérifiées le 04/12 : SerpApi FR, SerpApi JS, Dougs Portail Facturation. Passées en `expired` : ViaBill (absente de Lever), N2JSoft (Recruitee « offre supprimée »), Dougs Squad Comptabilité (« L'offre n'est plus disponible »). Aucun ajout. Board : 3 actives, 10 archivées.

@@ -22,7 +22,7 @@ export const JOBS_DATA: readonly Job[] = [
       "DevRel"
     ],
     "url": "https://serpapi.com/careers/french-developer-advocate",
-    "scannedAt": "2026-12-04",
+    "scannedAt": "2026-12-11",
     "status": "active",
     "tags": [
       "devrel",
@@ -57,7 +57,7 @@ export const JOBS_DATA: readonly Job[] = [
       "DevRel"
     ],
     "url": "https://serpapi.com/careers/javascript-developer-advocate",
-    "scannedAt": "2026-12-04",
+    "scannedAt": "2026-12-11",
     "status": "active",
     "tags": [
       "devrel",
@@ -95,7 +95,7 @@ export const JOBS_DATA: readonly Job[] = [
     ],
     "url": "https://careers.dougs.fr/jobs/8717056-senior-software-engineer-squad-portail-facturation-h-f",
     "scannedAt": "2026-12-04",
-    "status": "active",
+    "status": "expired",
     "tags": [
       "angular",
       "remote-france",

@@ -1,11 +1,11 @@
 {
   "layer": "selective",
-  "generatedAt": "2026-12-04",
+  "generatedAt": "2026-12-11",
   "warning": "Échantillon ULTRA-TRIÉ (pépites publiées). Ne JAMAIS fusionner avec le store marché LARGE : les stats de l'observatoire seraient biaisées (cadrage §1).",
   "counts": {
     "total": 13,
-    "active": 3,
-    "expired": 10
+    "active": 2,
+    "expired": 11
   },
   "offers": [
     {
@@ -17,9 +17,9 @@
         "fingerprint": "a1446fe8f5dedab2",
         "sourceId": null,
         "source": "autre",
-        "scannedAt": "2026-12-04",
-        "firstSeen": "2026-12-04",
-        "lastSeen": "2026-12-04",
+        "scannedAt": "2026-12-11",
+        "firstSeen": "2026-12-11",
+        "lastSeen": "2026-12-11",
         "title": "Developer Advocate (francophone)",
         "company": "SerpApi",
         "techno": "autre",
@@ -48,9 +48,9 @@
         "fingerprint": "b669d2a9efe1a597",
         "sourceId": null,
         "source": "autre",
-        "scannedAt": "2026-12-04",
-        "firstSeen": "2026-12-04",
-        "lastSeen": "2026-12-04",
+        "scannedAt": "2026-12-11",
+        "firstSeen": "2026-12-11",
+        "lastSeen": "2026-12-11",
         "title": "Developer Advocate JavaScript",
         "company": "SerpApi",
         "techno": "autre",
@@ -73,7 +73,7 @@
     {
       "file": "2026-09-11-dougs-senior-software-engineer-portail-facturation.md",
       "slug": "dougs-senior-software-engineer-portail-facturation",
-      "status": "active",
+      "status": "expired",
       "url": "https://careers.dougs.fr/jobs/8717056-senior-software-engineer-squad-portail-facturation-h-f",
       "metadata": {
         "fingerprint": "8981a3c188978fa9",

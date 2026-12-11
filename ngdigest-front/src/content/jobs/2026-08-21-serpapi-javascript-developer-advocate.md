@@ -19,7 +19,7 @@ stack:
   - API
   - DevRel
 url: "https://serpapi.com/careers/javascript-developer-advocate"
-scannedAt: 2026-12-04
+scannedAt: 2026-12-11
 status: active
 tags:
   - devrel
