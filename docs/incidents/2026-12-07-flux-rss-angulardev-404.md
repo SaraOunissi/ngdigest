@@ -37,3 +37,13 @@ retirer la source est une décision de Sara.
 Ouvrir `https://angulardev.fr/` dans un navigateur et chercher un lien RSS/Atom
 (`<link rel="alternate" type="application/rss+xml">`). Flux trouvé : remplacer
 l'URL dans `RSS_FEEDS`. Pas de flux ou site fermé : retirer l'entrée de `RSS_FEEDS`.
+
+## Résolution — 11/12/2026
+
+Page d'accueil ouverte dans le navigateur de Sara : le site déclare son flux en
+`<link rel="alternate" type="application/rss+xml" href="https://angulardev.fr/rss.xml">`.
+`/rss.xml` répond 200 avec 20 articles (dernier : 28/07/2026, « A la découverte de
+rxMethod ») ; `/feed/`, `/feed.xml`, `/atom.xml`, `/index.xml` et `/rss` répondent 404.
+Le site n'a pas fermé : l'URL avait simplement été devinée. Correctif : URL remplacée dans
+`RSS_FEEDS` (exporté), test `rss.fetcher.spec.ts`. À vérifier après déploiement Railway :
+plus de ligne `RSS [angulardev.fr]: failed` dans les logs de l'agrégateur.
