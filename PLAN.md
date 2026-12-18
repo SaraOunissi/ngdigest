@@ -4,6 +4,13 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Données /jobs — 18 décembre 2026 (branche `data/jobs-2026-12-18`)
+
+Publication de données (kind `jobs`, id `2026-12-18`), veille hebdomadaire `pepites`. Ajout :
+Agicap « Senior Software Engineer – Reporting & IA » (Angular 20 + .NET, full remote ou hybride
+Lyon/Paris, 60-70 k€, Lever vivant le 18/12). Revérifiées vivantes : SerpApi FR, SerpApi JS.
+Board : 3 actives, 11 archivées. Contrôles : generate-jobs-data, tag:jobs, check:tag-jobs, test:scripts 81/81, ng test 239/239.
+
 ## Flux RSS angulardev.fr — 11 décembre 2026 (branche `worker/2026-12-11-rss-angulardev`)
 
 Demande de Sara du 11/12. Le flux déclaré par la page d'accueil est `https://angulardev.fr/rss.xml`

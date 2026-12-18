@@ -1,10 +1,10 @@
 {
   "layer": "selective",
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-18",
   "warning": "Échantillon ULTRA-TRIÉ (pépites publiées). Ne JAMAIS fusionner avec le store marché LARGE : les stats de l'observatoire seraient biaisées (cadrage §1).",
   "counts": {
-    "total": 13,
-    "active": 2,
+    "total": 14,
+    "active": 3,
     "expired": 11
   },
   "offers": [
@@ -17,9 +17,9 @@
         "fingerprint": "a1446fe8f5dedab2",
         "sourceId": null,
         "source": "autre",
-        "scannedAt": "2026-12-11",
-        "firstSeen": "2026-12-11",
-        "lastSeen": "2026-12-11",
+        "scannedAt": "2026-12-18",
+        "firstSeen": "2026-12-18",
+        "lastSeen": "2026-12-18",
         "title": "Developer Advocate (francophone)",
         "company": "SerpApi",
         "techno": "autre",
@@ -48,9 +48,9 @@
         "fingerprint": "b669d2a9efe1a597",
         "sourceId": null,
         "source": "autre",
-        "scannedAt": "2026-12-11",
-        "firstSeen": "2026-12-11",
-        "lastSeen": "2026-12-11",
+        "scannedAt": "2026-12-18",
+        "firstSeen": "2026-12-18",
+        "lastSeen": "2026-12-18",
         "title": "Developer Advocate JavaScript",
         "company": "SerpApi",
         "techno": "autre",
@@ -68,6 +68,37 @@
         "typeRecruteur": "client-final",
         "isDevRel": true,
         "raw": "Developer Advocate JavaScript JavaScript TypeScript SDK API DevRel devrel remote-worldwide salaire-affiche javascript sdk Remote-first — ouvert au monde entier Maintenir un SDK JavaScript, écrire, parler en conf, avec une fourchette affichée : ça n'arrive presque jamais en DevRel. Le poste est concret : maintenir le SDK JS, construire des projets d'exemple,\naméliorer la doc, intervenir en meetup et en conférence. Aucun framework imposé :\n« Solid experience with Javascript is required ». Clients cités : Nvidia,\nShopify, Perplexity, Adobe, Samsung. Hors d'Austin (TX), le recrutement se fait\nen independent contractor. En contrepartie : fonctionnement 100 % asynchrone,\nhoraires libres, environnement explicitement neurodivergent-friendly.\nL'intéressement aux bénéfices s'ajoute à la fourchette de base."
+      }
+    },
+    {
+      "file": "2026-12-18-agicap-senior-software-engineer-reporting-ia.md",
+      "slug": "agicap-senior-software-engineer-reporting-ia",
+      "status": "active",
+      "url": "https://jobs.lever.co/agicap/d6efbbb4-54e9-4a1e-b866-1bb7fdf01a23",
+      "metadata": {
+        "fingerprint": "f8ecc9d3d7552892",
+        "sourceId": null,
+        "source": "autre",
+        "scannedAt": "2026-12-18",
+        "firstSeen": "2026-12-18",
+        "lastSeen": "2026-12-18",
+        "title": "Senior Software Engineer – Reporting & IA (F/H)",
+        "company": "Agicap",
+        "techno": "angular",
+        "posteType": "inconnu",
+        "seniority": "senior",
+        "remote": "full",
+        "officeDaysPerWeek": null,
+        "zone": "FR",
+        "city": "France — full remote ou hybride Lyon/Paris",
+        "contractType": "cdi",
+        "salaryMin": 60000,
+        "salaryMax": 70000,
+        "tjmMin": null,
+        "tjmMax": null,
+        "typeRecruteur": "client-final",
+        "isDevRel": false,
+        "raw": "Senior Software Engineer – Reporting & IA (F/H) Angular TypeScript C# .NET PostgreSQL LLM GCP angular remote-france salaire-affiche ia fintech saas-b2b France — full remote ou hybride Lyon/Paris Construire l'assistant IA d'un produit de reporting financier, en Angular 20 et .NET, full remote avec 60-70 k€ affichés. Agicap édite un logiciel de gestion de trésorerie pour entreprises de taille\nintermédiaire (8 000 clients, 600 personnes, 145 M€ levés, siège à Lyon Vaise) :\nun client final, pas une ESN. Le poste porte sur le Reporting, les tableaux de\nbord des directions financières, où l'on demande un graphique en langage\nnaturel et où l'assistant le construit. L'annonce écrit « Full remote ou\nHybride (Lyon/Paris), venues à Lyon non obligatoires ». Stack : C# .NET 10,\nAngular 20, TypeScript, PostgreSQL et SQL Server, Python, LLM, sur GCP, avec\nmise en production quotidienne ; Claude Code fait partie de la façon de coder\nde l'équipe. Fourchette affichée : 60 000 – 70 000 € par an.\nLa réserve, dite franchement : c'est un poste full-stack orienté produit et IA,\nle back est en .NET et Angular n'en est qu'une partie. L'annonce précise que\nl'on n'a pas besoin de tout connaître en arrivant. Process : un entretien de\nmotivation, un pair programming de 2 h, une revue de code de 2 h."
       }
     },
     {
