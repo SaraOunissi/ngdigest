@@ -4,6 +4,11 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Route d'agrégation réservée à l'admin — 18 décembre 2026 (branche `fix/aggregator-trigger-admin-only`)
+
+Audit Angular du 18/12, point 1 (rapport : `D:/dev/_state/_briefs/audits-angular/2026-12-18-ngdigest/audit.md`). `POST /api/aggregator/trigger` était public : chaque appel lançait une agrégation complète dont 3 recherches SerpApi payantes. La route exige désormais `X-Admin-Key` (`AdminGuard`), comme les autres routes d'admin ; aucun appel automatique dans le dépôt. Test `aggregator.controller.spec.ts` (échoue sans la garde).
+Vérifié en local : eslint back, jest 86/86, `nest build`. Non vérifié : appel réel en production (401 attendu sans clé).
+
 ## Données /jobs — 18 décembre 2026 (branche `data/jobs-2026-12-18`)
 
 Publication de données (kind `jobs`, id `2026-12-18`), veille hebdomadaire `pepites`. Ajout :
