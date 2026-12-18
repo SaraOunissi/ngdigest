@@ -1,5 +1,6 @@
 /**
- * Prebuild script — generates src/app/features/blog/infrastructure/blog-data.generated.ts
+ * Prebuild script — generates src/app/features/blog/infrastructure/blog-index.generated.ts
+ * (articles without body) and blog-content.generated.ts (bodies, article page only)
  * from Markdown files in src/content/blog/{fr,en}/.
  *
  * Beyond plain Markdown → HTML, this pipeline bakes the NgDigest editorial charte
@@ -18,7 +19,7 @@
  * Run: node scripts/generate-blog-index.mjs  (also runs via the "prebuild" npm script).
  */
 
-import { readdir, readFile, writeFile, mkdir } from 'fs/promises';
+import { readdir, readFile, writeFile, mkdir, rm } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import matter from 'gray-matter';
@@ -35,7 +36,13 @@ const __dirname = dirname(__filename);
 const ROOT = join(__dirname, '..');
 const CONTENT_DIR = join(ROOT, 'src', 'content', 'blog');
 const OUTPUT_DIR = join(ROOT, 'src', 'app', 'features', 'blog', 'infrastructure');
-const OUTPUT_FILE = join(OUTPUT_DIR, 'blog-data.generated.ts');
+// Two outputs: the index (no article body) is imported by the menu and the blog
+// list, hence part of the initial bundle; the content is imported only by the
+// lazy-loaded article page. Keep them separate, or every page downloads every
+// article (audit 2026-12-18).
+const INDEX_FILE = join(OUTPUT_DIR, 'blog-index.generated.ts');
+const CONTENT_FILE = join(OUTPUT_DIR, 'blog-content.generated.ts');
+const LEGACY_FILE = join(OUTPUT_DIR, 'blog-data.generated.ts');
 
 const WORDS_PER_MINUTE = 200;
 
@@ -241,13 +248,29 @@ for (const lang of ['fr', 'en']) {
 // Sort articles: newest first within each language
 articles.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-const output = `// AUTO-GENERATED FILE — DO NOT EDIT MANUALLY.
-// Run \`npm run generate:blog\` (or \`npm run build\`) to regenerate.
-import type { Article } from '../domain/models/article.model';
+const index = articles.map(({ contentHtml, toc, ...summary }) => summary);
+const content = Object.fromEntries(
+  articles.map((article) => [`${article.lang}/${article.slug}`, { contentHtml: article.contentHtml, toc: article.toc }]),
+);
 
-export const BLOG_DATA: readonly Article[] = ${JSON.stringify(articles, null, 2)} as const;
+const HEADER = `// AUTO-GENERATED FILE — DO NOT EDIT MANUALLY.
+// Run \`npm run generate:blog\` (or \`npm run build\`) to regenerate.
+`;
+
+const indexOutput = `${HEADER}import type { ArticleSummary } from '../domain/models/article.model';
+
+/** Published articles without their body, newest first. */
+export const BLOG_INDEX: readonly ArticleSummary[] = ${JSON.stringify(index, null, 2)} as const;
+`;
+
+const contentOutput = `${HEADER}import type { ArticleContent } from '../domain/models/article.model';
+
+/** Article bodies keyed by \`<lang>/<slug>\`. Imported only by the article page. */
+export const BLOG_CONTENT: Readonly<Record<string, ArticleContent>> = ${JSON.stringify(content, null, 2)} as const;
 `;
 
 await mkdir(OUTPUT_DIR, { recursive: true });
-await writeFile(OUTPUT_FILE, output, 'utf-8');
-console.log(`✓ Generated ${articles.length} article(s) → ${OUTPUT_FILE}`);
+await writeFile(INDEX_FILE, indexOutput, 'utf-8');
+await writeFile(CONTENT_FILE, contentOutput, 'utf-8');
+if (existsSync(LEGACY_FILE)) await rm(LEGACY_FILE);
+console.log(`✓ Generated ${articles.length} article(s) → ${INDEX_FILE} + ${CONTENT_FILE}`);

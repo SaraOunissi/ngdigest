@@ -7,7 +7,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AnalyticsService } from '@core/services/analytics.service';
 import { LanguageService } from '@core/services/language.service';
 import { SeoService } from '@core/services/seo.service';
-import { BLOG_DATA } from '@features/blog/infrastructure/blog-data.generated';
+import { BLOG_INDEX } from '@features/blog/infrastructure/blog-index.generated';
 import {
   AngularCycle,
   CycleStatus,
@@ -48,7 +48,7 @@ const SEO_DESCRIPTIONS: Record<Lang, string> = {
   en: 'Is your Angular version still supported? Status, active and LTS end dates, days left and your migration path, based on the official angular.dev policy.',
 };
 
-/** Article lié (affiché seulement une fois publié, cf. BLOG_DATA). */
+/** Article lié (affiché seulement une fois publié, cf. BLOG_INDEX). */
 const RELATED_ARTICLE_SLUGS: Readonly<Record<Lang, string>> = {
   fr: 'quelle-version-angular-utiliser-support-2026',
   en: 'which-angular-version-to-use-support-2026',
@@ -266,7 +266,7 @@ export class AngularVersionsComponent {
 
   protected readonly relatedArticle = computed(() => {
     const lang = this.lang();
-    return BLOG_DATA.find((article) => article.lang === lang && article.slug === RELATED_ARTICLE_SLUGS[lang]) ?? null;
+    return BLOG_INDEX.find((article) => article.lang === lang && article.slug === RELATED_ARTICLE_SLUGS[lang]) ?? null;
   });
 
   protected readonly observatoireRoute = computed(() => {

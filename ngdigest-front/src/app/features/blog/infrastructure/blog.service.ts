@@ -1,19 +1,20 @@
 import { Injectable } from '@angular/core';
 
-import { Article } from '../domain/models/article.model';
-import { BLOG_DATA } from './blog-data.generated';
+import { ArticleSummary } from '../domain/models/article.model';
+import { BLOG_INDEX } from './blog-index.generated';
 
 /**
- * Provides access to blog articles loaded from Markdown files at build time.
- * No HTTP calls — all data is embedded in the bundle via the generate script.
+ * Provides the blog index (articles without their body) built from Markdown at
+ * build time. The menu injects this service, so it stays light: article bodies
+ * live in BlogContentService, loaded only with the article page.
  */
 @Injectable({ providedIn: 'root' })
 export class BlogService {
   /**
    * Returns all articles for the given language, sorted newest-first.
    */
-  getArticles(lang: 'fr' | 'en'): Article[] {
-    return BLOG_DATA.filter((article) => article.lang === lang).sort(
+  getArticles(lang: 'fr' | 'en'): ArticleSummary[] {
+    return BLOG_INDEX.filter((article) => article.lang === lang).sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
     );
   }
@@ -21,15 +22,15 @@ export class BlogService {
   /**
    * Returns a single article by language and slug, or undefined if not found.
    */
-  getArticle(lang: 'fr' | 'en', slug: string): Article | undefined {
-    return BLOG_DATA.find((article) => article.lang === lang && article.slug === slug);
+  getArticle(lang: 'fr' | 'en', slug: string): ArticleSummary | undefined {
+    return BLOG_INDEX.find((article) => article.lang === lang && article.slug === slug);
   }
 
   /**
    * Returns the featured article for the given language: the one flagged
    * `featured: true`, or the most recent one when none is pinned.
    */
-  getFeatured(lang: 'fr' | 'en'): Article | undefined {
+  getFeatured(lang: 'fr' | 'en'): ArticleSummary | undefined {
     const articles = this.getArticles(lang);
     return articles.find((article) => article.featured) ?? articles[0];
   }
@@ -38,7 +39,7 @@ export class BlogService {
    * Returns up to `count` related articles in the same language, ranked by the
    * number of shared tags (most-shared first), excluding the article itself.
    */
-  getRelated(slug: string, lang: 'fr' | 'en', count = 2): Article[] {
+  getRelated(slug: string, lang: 'fr' | 'en', count = 2): ArticleSummary[] {
     const current = this.getArticle(lang, slug);
     if (!current) return [];
 

@@ -1,6 +1,6 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
-import { BLOG_DATA } from './features/blog/infrastructure/blog-data.generated';
+import { BLOG_INDEX } from './features/blog/infrastructure/blog-index.generated';
 import { JOBS_DATA } from './features/jobs/infrastructure/jobs-data.generated';
 
 export const serverRoutes: ServerRoute[] = [
@@ -151,7 +151,7 @@ export const serverRoutes: ServerRoute[] = [
     path: ':lang/blog/:slug',
     renderMode: RenderMode.Prerender,
     getPrerenderParams: () =>
-      Promise.resolve(BLOG_DATA.map((article) => ({ lang: article.lang, slug: article.slug }))),
+      Promise.resolve(BLOG_INDEX.map((article) => ({ lang: article.lang, slug: article.slug }))),
   },
   // Jobs list pages
   {
