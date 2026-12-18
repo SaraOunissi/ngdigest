@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
   computed,
   effect,
   inject,
@@ -46,7 +45,6 @@ export class JobDetailComponent {
     this.route.paramMap.pipe(map((params) => params.get('slug') ?? '')),
     { initialValue: this.route.snapshot.paramMap.get('slug') ?? '' },
   );
-  private readonly doc = inject(DOCUMENT);
 
   protected readonly currentJob = signal<Job | null>(null);
   protected readonly similarJobs = computed<readonly Job[]>(() => {
@@ -117,14 +115,7 @@ export class JobDetailComponent {
   }
 
   private injectJsonLd(job: Job): void {
-    const selector = 'script[data-job-jsonld]';
-    const existing = this.doc.head.querySelector(selector);
-    if (existing) existing.remove();
-
-    const script = this.doc.createElement('script');
-    script.type = 'application/ld+json';
-    script.setAttribute('data-job-jsonld', '');
-    script.text = JSON.stringify({
+    this.seoService.setJsonLd('job-jsonld', {
       '@context': 'https://schema.org',
       '@type': 'JobPosting',
       title: job.title,
@@ -146,6 +137,5 @@ export class JobDetailComponent {
       url: `${BASE_URL}/${this.languageService.lang()}/jobs/${job.slug}`,
       directApply: false,
     });
-    this.doc.head.appendChild(script);
   }
 }
