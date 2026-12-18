@@ -4,6 +4,20 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## CV retiré du site — 18 décembre 2026 (branche `chore/remove-public-cv`)
+
+Demande de Sara du 18/12. `public/assets/cv/sara-ounissi-serpapi-application-EN.html` (CV avec numéro de téléphone, publié en mars pour la candidature SerpApi) était servi publiquement sur ngdigest.co, indexable (robots.txt ouvert). Fichier supprimé ; aucune page ni le sitemap n'y renvoyaient. À vérifier après déploiement : l'URL ne doit plus renvoyer le CV. Reste : l'historique Git public (voir « À reprendre », point 5) et un éventuel cache des moteurs.
+
+## À reprendre quand il n'y a rien de plus urgent — reste de l'audit du 18 décembre 2026
+
+Liste de petits chantiers où piocher lors d'un run sans autre priorité (demande de Sara du 18/12). Rapport complet : `D:/dev/_state/_briefs/audits-angular/2026-12-18-ngdigest/audit.md`. Retirer une ligne quand elle est faite.
+
+1. **Throttler du back à vérifier.** `ThrottlerModule` (100 requêtes/min) s'appuie sur `req.ip` sans `trust proxy` : derrière le proxy Railway, tous les visiteurs partagent probablement le même compteur. Lire les journaux Railway (IP vues par l'API) ; si c'est le cas, régler `trust proxy` au bon nombre de sauts, puis seulement ajouter une limite dédiée au formulaire `POST /api/sources/suggest` (5/min).
+2. **Contrôler en prod le 401 de `POST /api/aggregator/trigger` sans clé** (non vérifié le 18/12, couvert par le test unitaire). À faire avec l'accord de Sara.
+3. **Budgets SCSS** : 5 feuilles au-dessus de 4 kB (`chart-block` 6,1 kB, observatoire, certifications, sources, angular-versions). Découper au prochain passage sur ces pages, sans refonte visuelle.
+4. **SEO par route** : 21 effets presque identiques (`updateMeta(SEO_TITLES[lang]…)`). Seulement si on retouche le SEO : titre et description dans `data` des routes, un seul écouteur.
+5. **Historique Git** : le CV retiré le 18/12 reste lisible dans l'historique de ce dépôt public. Le réécrire est destructif (force-push sur `main`) : décision de Sara.
+
 ## Nettoyage Angular — 18 décembre 2026 (branche `chore/angular-cleanup`)
 
 Audit Angular du 18/12, point 6, sans changement de comportement. `standalone: true` retiré des 9 composants qui le déclaraient encore (valeur par défaut) ; formulaire de suggestion typé (`nonNullable.group`, `controls.url` / `controls.reason`, plus de `form.get(...)!` ni de cast) ; la page À propos journalise l'échec du compteur de sources au lieu de l'ignorer.
