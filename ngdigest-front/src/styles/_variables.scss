@@ -5,6 +5,8 @@
 // — Typographie —
 // Inter pour corps / UI, Space Grotesk pour les titres display,
 // JetBrains Mono pour les métadonnées (sources, tags, kickers).
+// Polices auto-hébergées (@fontsource, déclarées dans angular.json > styles) :
+// aucune requête vers Google à la visite (audit du 18/12/2026).
 $font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 $font-family-display: 'Space Grotesk', 'Inter', sans-serif;
 $font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
