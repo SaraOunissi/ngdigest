@@ -4,6 +4,11 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Article et offre suivent le slug — 18 décembre 2026 (branche `fix/route-slug-signal`)
+
+Audit Angular du 18/12, point 2. Les cartes « À lire aussi » et « offres similaires » changeaient l'URL mais gardaient la page précédente (composant réutilisé, slug lu dans `route.snapshot` au sein d'un `effect`). Slug en signal (`toSignal(route.paramMap)`) dans `blog-post` et `job-detail`, tests `RouterTestingHarness` A → B. Ajout de `withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })` : une nouvelle page s'ouvre en haut (avant : 2 181 px de défilement conservés), le retour arrière restaure la position.
+Vérifié en local : ng test 241/241, ng lint, build de prod (94 routes prérendues), parcours Chrome sur le build. Non vérifié : comportement sur ngdigest.co après déploiement.
+
 ## Données /jobs — 18 décembre 2026 (branche `data/jobs-2026-12-18`)
 
 Publication de données (kind `jobs`, id `2026-12-18`), veille hebdomadaire `pepites`. Ajout :
