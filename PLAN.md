@@ -8,6 +8,14 @@ Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
 Audit Angular du 18/12, point 5. Inter, Space Grotesk et JetBrains Mono venaient de `fonts.googleapis.com` / `fonts.gstatic.com` à chaque visite, avant tout consentement, sans mention dans la politique de confidentialité. Elles sont maintenant servies par le site (`@fontsource`, sous-ensembles latin et latin-ext, mêmes graisses, déclarées dans `angular.json > styles`), et les `<link>` Google sont retirés de `index.html`. Effet de bord utile : le build ne dépend plus de Google (il échouait hors réseau). CSS global : 33 → 39 kB (6 kB transférés).
 Vérifié en local : build de prod sans réseau Google (94 routes prérendues), Chrome sur le build : aucune requête hors site hors API, polices chargées, rendu identique. Non vérifié : ngdigest.co après déploiement.
+## Article et offre suivent le slug — 18 décembre 2026 (branche `fix/route-slug-signal`)
+
+Audit Angular du 18/12, point 2. Les cartes « À lire aussi » et « offres similaires » changeaient l'URL mais gardaient la page précédente (composant réutilisé, slug lu dans `route.snapshot` au sein d'un `effect`). Slug en signal (`toSignal(route.paramMap)`) dans `blog-post` et `job-detail`, tests `RouterTestingHarness` A → B. Ajout de `withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })` : une nouvelle page s'ouvre en haut (avant : 2 181 px de défilement conservés), le retour arrière restaure la position.
+Vérifié en local : ng test 241/241, ng lint, build de prod (94 routes prérendues), parcours Chrome sur le build. Non vérifié : comportement sur ngdigest.co après déploiement.
+## Route d'agrégation réservée à l'admin — 18 décembre 2026 (branche `fix/aggregator-trigger-admin-only`)
+
+Audit Angular du 18/12, point 1 (rapport : `D:/dev/_state/_briefs/audits-angular/2026-12-18-ngdigest/audit.md`). `POST /api/aggregator/trigger` était public : chaque appel lançait une agrégation complète dont 3 recherches SerpApi payantes. La route exige désormais `X-Admin-Key` (`AdminGuard`), comme les autres routes d'admin ; aucun appel automatique dans le dépôt. Test `aggregator.controller.spec.ts` (échoue sans la garde).
+Vérifié en local : eslint back, jest 86/86, `nest build`. Non vérifié : appel réel en production (401 attendu sans clé).
 
 ## Données /jobs — 18 décembre 2026 (branche `data/jobs-2026-12-18`)
 

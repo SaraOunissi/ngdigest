@@ -6,6 +6,7 @@ import { SerpapiNewsFetcher } from './infrastructure/fetchers/serpapi.fetcher.js
 import { AggregationService } from './application/services/aggregation.service.js';
 import { RelevanceService } from './application/services/relevance.service.js';
 import { RetentionService } from './application/services/retention.service.js';
+import { AdminGuard } from '../../common/guards/admin.guard.js';
 import { AggregatorController } from './presentation/controllers/aggregator.controller.js';
 
 @Module({
@@ -18,6 +19,7 @@ import { AggregatorController } from './presentation/controllers/aggregator.cont
     AggregationService,
     RelevanceService,
     RetentionService,
+    AdminGuard,
   ],
 })
 export class AggregatorModule {}

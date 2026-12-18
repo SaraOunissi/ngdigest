@@ -12,8 +12,10 @@ import {
   signal,
 } from '@angular/core';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { TranslatePipe } from '@ngx-translate/core';
+import { map } from 'rxjs';
 
 import { LanguageService } from '@core/services/language.service';
 import { SeoService } from '@core/services/seo.service';
@@ -42,6 +44,16 @@ export class BlogPostComponent {
   private readonly blogService = inject(BlogService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+
+  /**
+   * Slug of the page, as a signal. The router reuses this component when one
+   * article (or job) links to another, so the slug must be read reactively:
+   * the route snapshot would keep the first slug forever.
+   */
+  private readonly slug = toSignal(
+    this.route.paramMap.pipe(map((params) => params.get('slug') ?? '')),
+    { initialValue: this.route.snapshot.paramMap.get('slug') ?? '' },
+  );
   private readonly doc = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly renderer = inject(Renderer2);
@@ -74,7 +86,7 @@ export class BlogPostComponent {
   constructor() {
     effect(() => {
       const lang = this.languageService.lang();
-      const slug = this.route.snapshot.params['slug'] as string;
+      const slug = this.slug();
       const article = this.blogService.getArticle(lang, slug);
 
       if (!article) {

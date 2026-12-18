@@ -57,7 +57,7 @@ src/
 GET  /api/resources              # Paginated resources (search, lang, source filters)
 GET  /api/sources                # Whitelisted domains
 POST /api/sources/suggest        # Submit a source suggestion
-POST /api/aggregator/trigger     # Manually trigger aggregation
+POST /api/aggregator/trigger     # Manually trigger aggregation (admin: X-Admin-Key header)
 ```
 
 ---
