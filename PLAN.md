@@ -4,6 +4,20 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Corps des articles hors du bundle initial — 18 décembre 2026 (branche `perf/blog-index-out-of-initial-bundle`)
+
+Audit Angular du 18/12, point 3. Le menu injecte `BlogService` (slug traduit au changement de langue) et `BlogService` importait tous les articles avec leur HTML : chaque page, accueil compris, téléchargeait tout le blog (`main` 226 kB, bundle initial 523 kB pour un budget de 500 kB, et +17 kB par article publié). `generate-blog-index.mjs` écrit maintenant `blog-index.generated.ts` (sans corps : menu, liste, cartes liées, prérendu, outil des versions) et `blog-content.generated.ts` (corps, importé seulement par la page article via `BlogContentService`) ; l'ancien `blog-data.generated.ts` est supprimé par le script. Budget d'erreur du bundle initial : 1 MB → 600 kB.
+Vérifié en local : ng test 243/243, test:scripts 81/81, ng lint, build de prod : `main` 110 kB, initial 405 kB, corps des articles dans un seul chunk paresseux et toujours dans le HTML prérendu des articles. Non vérifié : ngdigest.co après déploiement.
+
+## Article et offre suivent le slug — 18 décembre 2026 (branche `fix/route-slug-signal`)
+
+Audit Angular du 18/12, point 2. Les cartes « À lire aussi » et « offres similaires » changeaient l'URL mais gardaient la page précédente (composant réutilisé, slug lu dans `route.snapshot` au sein d'un `effect`). Slug en signal (`toSignal(route.paramMap)`) dans `blog-post` et `job-detail`, tests `RouterTestingHarness` A → B. Ajout de `withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })` : une nouvelle page s'ouvre en haut (avant : 2 181 px de défilement conservés), le retour arrière restaure la position.
+Vérifié en local : ng test 241/241, ng lint, build de prod (94 routes prérendues), parcours Chrome sur le build. Non vérifié : comportement sur ngdigest.co après déploiement.
+## Route d'agrégation réservée à l'admin — 18 décembre 2026 (branche `fix/aggregator-trigger-admin-only`)
+
+Audit Angular du 18/12, point 1 (rapport : `D:/dev/_state/_briefs/audits-angular/2026-12-18-ngdigest/audit.md`). `POST /api/aggregator/trigger` était public : chaque appel lançait une agrégation complète dont 3 recherches SerpApi payantes. La route exige désormais `X-Admin-Key` (`AdminGuard`), comme les autres routes d'admin ; aucun appel automatique dans le dépôt. Test `aggregator.controller.spec.ts` (échoue sans la garde).
+Vérifié en local : eslint back, jest 86/86, `nest build`. Non vérifié : appel réel en production (401 attendu sans clé).
+
 ## Données /jobs — 18 décembre 2026 (branche `data/jobs-2026-12-18`)
 
 Publication de données (kind `jobs`, id `2026-12-18`), veille hebdomadaire `pepites`. Ajout :

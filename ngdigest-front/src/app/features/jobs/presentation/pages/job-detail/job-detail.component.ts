@@ -8,7 +8,9 @@ import {
   signal,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
+import { map } from 'rxjs';
 
 import { LanguageService } from '@core/services/language.service';
 import { SeoService } from '@core/services/seo.service';
@@ -34,6 +36,16 @@ export class JobDetailComponent {
   private readonly getJobs = inject(GetJobsUseCase);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+
+  /**
+   * Slug of the page, as a signal. The router reuses this component when one
+   * article (or job) links to another, so the slug must be read reactively:
+   * the route snapshot would keep the first slug forever.
+   */
+  private readonly slug = toSignal(
+    this.route.paramMap.pipe(map((params) => params.get('slug') ?? '')),
+    { initialValue: this.route.snapshot.paramMap.get('slug') ?? '' },
+  );
   private readonly doc = inject(DOCUMENT);
 
   protected readonly currentJob = signal<Job | null>(null);
@@ -45,7 +57,7 @@ export class JobDetailComponent {
   constructor() {
     effect(() => {
       const lang = this.languageService.lang();
-      const slug = this.route.snapshot.params['slug'] as string;
+      const slug = this.slug();
       const job = this.getJobs.executeBySlug(slug);
 
       if (!job) {
