@@ -67,7 +67,7 @@ describe('BlogPostComponent', () => {
     // Assert
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Article B');
     expect(TestBed.inject(Title).getTitle()).toContain('Article B');
-    const jsonLd = document.head.querySelector('script[data-blog-jsonld]')?.textContent ?? '';
+    const jsonLd = document.head.querySelector('script#blog-jsonld')?.textContent ?? '';
     expect(jsonLd).toContain('/fr/blog/article-b');
   });
 });

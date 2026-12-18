@@ -185,14 +185,7 @@ export class BlogPostComponent {
   }
 
   private injectJsonLd(article: Article): void {
-    const selector = 'script[data-blog-jsonld]';
-    const existing = this.doc.head.querySelector(selector);
-    if (existing) existing.remove();
-
-    const script = this.doc.createElement('script');
-    script.type = 'application/ld+json';
-    script.setAttribute('data-blog-jsonld', '');
-    script.text = JSON.stringify({
+    this.seoService.setJsonLd('blog-jsonld', {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
       headline: article.title,
@@ -211,6 +204,5 @@ export class BlogPostComponent {
         url: BASE_URL,
       },
     });
-    this.doc.head.appendChild(script);
   }
 }
