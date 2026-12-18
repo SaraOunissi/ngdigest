@@ -4,6 +4,10 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Polices auto-hébergées — 18 décembre 2026 (branche `fix/self-hosted-fonts`)
+
+Audit Angular du 18/12, point 5. Inter, Space Grotesk et JetBrains Mono venaient de `fonts.googleapis.com` / `fonts.gstatic.com` à chaque visite, avant tout consentement, sans mention dans la politique de confidentialité. Elles sont maintenant servies par le site (`@fontsource`, sous-ensembles latin et latin-ext, mêmes graisses, déclarées dans `angular.json > styles`), et les `<link>` Google sont retirés de `index.html`. Effet de bord utile : le build ne dépend plus de Google (il échouait hors réseau). CSS global : 33 → 39 kB (6 kB transférés).
+Vérifié en local : build de prod sans réseau Google (94 routes prérendues), Chrome sur le build : aucune requête hors site hors API, polices chargées, rendu identique. Non vérifié : ngdigest.co après déploiement.
 ## Corps des articles hors du bundle initial — 18 décembre 2026 (branche `perf/blog-index-out-of-initial-bundle`)
 
 Audit Angular du 18/12, point 3. Le menu injecte `BlogService` (slug traduit au changement de langue) et `BlogService` importait tous les articles avec leur HTML : chaque page, accueil compris, téléchargeait tout le blog (`main` 226 kB, bundle initial 523 kB pour un budget de 500 kB, et +17 kB par article publié). `generate-blog-index.mjs` écrit maintenant `blog-index.generated.ts` (sans corps : menu, liste, cartes liées, prérendu, outil des versions) et `blog-content.generated.ts` (corps, importé seulement par la page article via `BlogContentService`) ; l'ancien `blog-data.generated.ts` est supprimé par le script. Budget d'erreur du bundle initial : 1 MB → 600 kB.
