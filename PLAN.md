@@ -4,6 +4,11 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Données structurées propres à chaque page — 18 décembre 2026 (branche `fix/page-jsonld-cleanup`)
+
+Audit Angular du 18/12, point 4. Après une navigation interne, le JSON-LD de la page précédente restait dans `<head>` (FAQPage de l'entretien sur /veille, BlogPosting sur /blog, outil des versions sur l'accueil). `SeoService.setJsonLd` marque désormais ses scripts (`data-page-jsonld`) et `updateMeta`, appelé en premier par chaque page, retire ceux de la page précédente ; un JSON-LD sans marque (global) n'est pas touché. Article et offre passent par `setJsonLd` (`blog-jsonld`, `job-jsonld`) au lieu de leur injection maison. Test `seo.service.spec.ts` (échoue sans le correctif).
+Vérifié en local : ng test 244/244, ng lint, build de prod (JSON-LD toujours dans le HTML prérendu, un seul script après hydratation), parcours Chrome : plus aucun JSON-LD résiduel, changement de langue inchangé. Non vérifié : ngdigest.co après déploiement.
+
 ## Article et offre suivent le slug — 18 décembre 2026 (branche `fix/route-slug-signal`)
 
 Audit Angular du 18/12, point 2. Les cartes « À lire aussi » et « offres similaires » changeaient l'URL mais gardaient la page précédente (composant réutilisé, slug lu dans `route.snapshot` au sein d'un `effect`). Slug en signal (`toSignal(route.paramMap)`) dans `blog-post` et `job-detail`, tests `RouterTestingHarness` A → B. Ajout de `withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })` : une nouvelle page s'ouvre en haut (avant : 2 181 px de défilement conservés), le retour arrière restaure la position.

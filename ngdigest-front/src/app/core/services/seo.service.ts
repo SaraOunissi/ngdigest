@@ -5,6 +5,8 @@ import { environment } from '../../../environments/environment';
 import { localizeRoutePath, translateRoutePath } from '../i18n/route-slugs';
 
 const BASE_URL = environment.baseUrl;
+/** Marks the JSON-LD owned by the current page, cleared on the next updateMeta(). */
+const PAGE_JSON_LD_ATTRIBUTE = 'data-page-jsonld';
 /** Image de partage par défaut (index.html) ; une page peut la remplacer via `updateImage`. */
 const DEFAULT_SHARE_IMAGE = 'https://ngdigest.co/assets/images/ngdigest-logo.png';
 
@@ -45,6 +47,10 @@ export class SeoService {
   ): void {
     this.titleService.setTitle(title);
     this.doc.documentElement.lang = lang;
+    // Each page calls updateMeta() before setting its own JSON-LD: drop the
+    // previous page's structured data, which otherwise stayed in <head> after
+    // a client-side navigation (e.g. the interview FAQPage on /veille).
+    this.clearPageJsonLd();
 
     const locale = lang === 'fr' ? 'fr_FR' : 'en_US';
     const alternateLang: 'fr' | 'en' = lang === 'fr' ? 'en' : 'fr';
@@ -107,7 +113,15 @@ export class SeoService {
       script.id = id;
       this.doc.head.appendChild(script);
     }
+    script.setAttribute(PAGE_JSON_LD_ATTRIBUTE, '');
     script.textContent = JSON.stringify(data);
+  }
+
+  /** Removes the JSON-LD set by the previous page (see updateMeta). */
+  private clearPageJsonLd(): void {
+    this.doc.head
+      .querySelectorAll(`script[type="application/ld+json"][${PAGE_JSON_LD_ATTRIBUTE}]`)
+      .forEach((script) => script.remove());
   }
 
   /** Creates or updates a <link> element in <head>. */
