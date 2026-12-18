@@ -5,7 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '@core/services/language.service';
 import { SeoService } from '@core/services/seo.service';
 import { BlogService } from '../../../infrastructure/blog.service';
-import { Article } from '../../../domain/models/article.model';
+import { ArticleSummary } from '../../../domain/models/article.model';
 
 const SEO_TITLES: Record<'fr' | 'en', string> = {
   fr: 'Blog Angular | NgDigest',
@@ -34,10 +34,10 @@ export class BlogListComponent {
   private readonly blogService = inject(BlogService);
 
   /** All articles for the current language (newest-first). */
-  protected readonly articles = signal<Article[]>([]);
+  protected readonly articles = signal<ArticleSummary[]>([]);
 
   /** The featured article (pinned via `featured: true`, else most recent). */
-  protected readonly featured = signal<Article | null>(null);
+  protected readonly featured = signal<ArticleSummary | null>(null);
 
   /** Every article except the featured one, for the editorial rows. */
   protected readonly otherArticles = computed(() => {
