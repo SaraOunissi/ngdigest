@@ -25,7 +25,6 @@ const SEO_DESCRIPTIONS: Record<'fr' | 'en', string> = {
 
 @Component({
   selector: 'app-job-list',
-  standalone: true,
   imports: [RouterLink, TranslatePipe, JobFiltersComponent],
   templateUrl: './job-list.component.html',
   styleUrl: './job-list.component.scss',

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { SourcesHttpRepository } from './infrastructure/repositories/sources-http.repository';
 import { SeoService } from '@core/services/seo.service';
@@ -20,7 +20,6 @@ const SEO_DESCRIPTIONS: Record<'fr' | 'en', string> = {
 
 @Component({
   selector: 'app-sources',
-  standalone: true,
   imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './sources.component.html',
   styleUrl: './sources.component.scss',
@@ -47,7 +46,7 @@ export class SourcesComponent implements OnInit {
   readonly submitSuccess = signal(false);
   readonly submitError = signal<string | null>(null);
 
-  readonly form: FormGroup = this.formBuilder.group({
+  readonly form = this.formBuilder.nonNullable.group({
     url: ['', [Validators.required, Validators.pattern(URL_PATTERN), Validators.maxLength(500)]],
     reason: ['', [Validators.maxLength(1000)]],
   });
@@ -70,8 +69,8 @@ export class SourcesComponent implements OnInit {
     this.isSubmitting.set(true);
     this.submitError.set(null);
 
-    const { url, reason } = this.form.value as { url: string; reason: string };
-    const suggestion = { url: url.trim(), reason: reason?.trim() || undefined };
+    const { url, reason } = this.form.getRawValue();
+    const suggestion = { url: url.trim(), reason: reason.trim() || undefined };
 
     this.sourcesRepository.suggestSource(suggestion).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
@@ -94,11 +93,11 @@ export class SourcesComponent implements OnInit {
     this.form.reset();
   }
 
-  get urlControl(): AbstractControl {
-    return this.form.get('url')!;
+  get urlControl(): FormControl<string> {
+    return this.form.controls.url;
   }
 
-  get reasonControl(): AbstractControl {
-    return this.form.get('reason')!;
+  get reasonControl(): FormControl<string> {
+    return this.form.controls.reason;
   }
 }

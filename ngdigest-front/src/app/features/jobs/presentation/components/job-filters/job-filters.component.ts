@@ -20,7 +20,6 @@ const CHIPS: readonly Chip[] = [
 
 @Component({
   selector: 'app-job-filters',
-  standalone: true,
   imports: [TranslatePipe],
   templateUrl: './job-filters.component.html',
   styleUrl: './job-filters.component.scss',
