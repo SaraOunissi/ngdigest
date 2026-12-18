@@ -5,6 +5,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { Article } from '../../../domain/models/article.model';
+import { BlogContentService } from '../../../infrastructure/blog-content.service';
 import { BlogService } from '../../../infrastructure/blog.service';
 import { BlogPostComponent } from './blog-post.component';
 
@@ -43,6 +44,15 @@ describe('BlogPostComponent', () => {
           { path: 'fr/blog', children: [] },
         ]),
         provideTranslateService({ fallbackLang: 'fr' }),
+        {
+          provide: BlogContentService,
+          useValue: {
+            getContent: (_lang: string, slug: string) => {
+              const found = ARTICLES.find((item) => item.slug === slug);
+              return found ? { contentHtml: found.contentHtml, toc: found.toc } : undefined;
+            },
+          },
+        },
         {
           provide: BlogService,
           useValue: {

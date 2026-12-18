@@ -4,6 +4,10 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Corps des articles hors du bundle initial — 18 décembre 2026 (branche `perf/blog-index-out-of-initial-bundle`)
+
+Audit Angular du 18/12, point 3. Le menu injecte `BlogService` (slug traduit au changement de langue) et `BlogService` importait tous les articles avec leur HTML : chaque page, accueil compris, téléchargeait tout le blog (`main` 226 kB, bundle initial 523 kB pour un budget de 500 kB, et +17 kB par article publié). `generate-blog-index.mjs` écrit maintenant `blog-index.generated.ts` (sans corps : menu, liste, cartes liées, prérendu, outil des versions) et `blog-content.generated.ts` (corps, importé seulement par la page article via `BlogContentService`) ; l'ancien `blog-data.generated.ts` est supprimé par le script. Budget d'erreur du bundle initial : 1 MB → 600 kB.
+Vérifié en local : ng test 243/243, test:scripts 81/81, ng lint, build de prod : `main` 110 kB, initial 405 kB, corps des articles dans un seul chunk paresseux et toujours dans le HTML prérendu des articles. Non vérifié : ngdigest.co après déploiement.
 ## Données structurées propres à chaque page — 18 décembre 2026 (branche `fix/page-jsonld-cleanup`)
 
 Audit Angular du 18/12, point 4. Après une navigation interne, le JSON-LD de la page précédente restait dans `<head>` (FAQPage de l'entretien sur /veille, BlogPosting sur /blog, outil des versions sur l'accueil). `SeoService.setJsonLd` marque désormais ses scripts (`data-page-jsonld`) et `updateMeta`, appelé en premier par chaque page, retire ceux de la page précédente ; un JSON-LD sans marque (global) n'est pas touché. Article et offre passent par `setJsonLd` (`blog-jsonld`, `job-jsonld`) au lieu de leur injection maison. Test `seo.service.spec.ts` (échoue sans le correctif).
