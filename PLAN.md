@@ -4,6 +4,12 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Nettoyage Angular — 18 décembre 2026 (branche `chore/angular-cleanup`)
+
+Audit Angular du 18/12, point 6, sans changement de comportement. `standalone: true` retiré des 9 composants qui le déclaraient encore (valeur par défaut) ; formulaire de suggestion typé (`nonNullable.group`, `controls.url` / `controls.reason`, plus de `form.get(...)!` ni de cast) ; la page À propos journalise l'échec du compteur de sources au lieu de l'ignorer.
+Non fait, à vérifier d'abord : le throttler du back (100 requêtes/min) s'appuie sur `req.ip` sans `trust proxy`, donc probablement sur l'IP du proxy Railway, partagée par tous les visiteurs. Ajouter une limite par route (formulaire de suggestion) aggraverait ce partage ; à trancher après lecture des journaux Railway.
+Vérifié en local : ng test 244/244, ng lint, build de prod, formulaire /fr/sources dans Chrome (compteur, erreur d'URL).
+
 ## Polices auto-hébergées — 18 décembre 2026 (branche `fix/self-hosted-fonts`)
 
 Audit Angular du 18/12, point 5. Inter, Space Grotesk et JetBrains Mono venaient de `fonts.googleapis.com` / `fonts.gstatic.com` à chaque visite, avant tout consentement, sans mention dans la politique de confidentialité. Elles sont maintenant servies par le site (`@fontsource`, sous-ensembles latin et latin-ext, mêmes graisses, déclarées dans `angular.json > styles`), et les `<link>` Google sont retirés de `index.html`. Effet de bord utile : le build ne dépend plus de Google (il échouait hors réseau). CSS global : 33 → 39 kB (6 kB transférés).

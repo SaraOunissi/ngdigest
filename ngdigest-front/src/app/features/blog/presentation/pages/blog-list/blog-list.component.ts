@@ -22,7 +22,6 @@ const MAX_TAGS = 3;
 
 @Component({
   selector: 'app-blog-list',
-  standalone: true,
   imports: [RouterLink, TranslatePipe],
   templateUrl: './blog-list.component.html',
   styleUrl: './blog-list.component.scss',

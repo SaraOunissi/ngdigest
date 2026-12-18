@@ -23,7 +23,6 @@ const BASE_URL = environment.baseUrl;
 
 @Component({
   selector: 'app-job-detail',
-  standalone: true,
   imports: [RouterLink, TranslatePipe],
   templateUrl: './job-detail.component.html',
   styleUrl: './job-detail.component.scss',

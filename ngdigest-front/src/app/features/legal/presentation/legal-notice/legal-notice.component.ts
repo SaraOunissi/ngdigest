@@ -21,7 +21,6 @@ const ALTERNATE_URLS: Record<'fr' | 'en', string> = {
 
 @Component({
   selector: 'app-legal-notice',
-  standalone: true,
   imports: [TranslatePipe],
   templateUrl: './legal-notice.component.html',
   styleUrl: './legal-notice.component.scss',

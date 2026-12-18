@@ -18,7 +18,6 @@ const SEO_DESCRIPTIONS: Record<'fr' | 'en', string> = {
 
 @Component({
   selector: 'app-about',
-  standalone: true,
   imports: [RouterLink, TranslatePipe],
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
@@ -42,6 +41,8 @@ export class AboutComponent implements OnInit {
   ngOnInit(): void {
     this.sourcesRepository.getSources().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (domains) => this.trustedSourceCount.set(domains.length),
+      // The count is decorative: keep 0 and log, never break the page.
+      error: (error: unknown) => console.error('[About] trusted sources count unavailable', error),
     });
   }
 }

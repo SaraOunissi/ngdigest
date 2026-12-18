@@ -29,7 +29,6 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/sara-ounissi-8b18a9b7/';
 
 @Component({
   selector: 'app-blog-post',
-  standalone: true,
   imports: [RouterLink, TranslatePipe],
   templateUrl: './blog-post.component.html',
   styleUrl: './blog-post.component.scss',
