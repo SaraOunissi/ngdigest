@@ -18,7 +18,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '@core/services/language.service';
 import { SeoService } from '@core/services/seo.service';
 import { BlogService } from '../../../infrastructure/blog.service';
-import { Article } from '../../../domain/models/article.model';
+import { BlogContentService } from '../../../infrastructure/blog-content.service';
+import { Article, ArticleSummary } from '../../../domain/models/article.model';
 import { environment } from '../../../../../../environments/environment';
 
 const BASE_URL = environment.baseUrl;
@@ -40,6 +41,7 @@ export class BlogPostComponent {
   protected readonly languageService = inject(LanguageService);
   private readonly seoService = inject(SeoService);
   private readonly blogService = inject(BlogService);
+  private readonly blogContentService = inject(BlogContentService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly doc = inject(DOCUMENT);
@@ -63,7 +65,7 @@ export class BlogPostComponent {
   protected readonly activeTocId = signal<string>('');
 
   /** Related articles (same language, most shared tags). */
-  protected readonly relatedArticles = computed<Article[]>(() => {
+  protected readonly relatedArticles = computed<ArticleSummary[]>(() => {
     const article = this.currentArticle();
     if (!article) return [];
     return this.blogService.getRelated(article.slug, article.lang, 2);
@@ -75,7 +77,9 @@ export class BlogPostComponent {
     effect(() => {
       const lang = this.languageService.lang();
       const slug = this.route.snapshot.params['slug'] as string;
-      const article = this.blogService.getArticle(lang, slug);
+      const summary = this.blogService.getArticle(lang, slug);
+      const content = this.blogContentService.getContent(lang, slug);
+      const article: Article | null = summary && content ? { ...summary, ...content } : null;
 
       if (!article) {
         // Article not found in this language — navigate to the blog list.

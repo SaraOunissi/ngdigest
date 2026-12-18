@@ -40,3 +40,13 @@ export interface Article {
   /** When true, pins this article as the featured one on the blog list. */
   readonly featured: boolean;
 }
+
+/**
+ * Article without its body: what the blog list, the menu and the related cards
+ * need. Kept apart from the content so the initial bundle never ships the
+ * articles' HTML (see blog-index.generated.ts / blog-content.generated.ts).
+ */
+export type ArticleSummary = Omit<Article, 'contentHtml' | 'toc'>;
+
+/** Body of an article, loaded only by the article page. */
+export type ArticleContent = Pick<Article, 'contentHtml' | 'toc'>;
