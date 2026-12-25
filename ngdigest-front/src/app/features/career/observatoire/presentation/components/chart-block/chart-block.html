@@ -1,14 +1,5 @@
 <div class="chart-block" [class.chart-block--hero]="hero()">
-  <h3 class="chart-block__title">{{ title() }}</h3>
-  <p class="chart-block__angle">{{ angle() }}</p>
-
-  @if (anchors(); as anchorList) {
-    <div class="chart-block__anchors">
-      @for (anchor of anchorList; track anchor) {
-        <span class="chart-block__anchor">{{ anchor }}</span>
-      }
-    </div>
-  }
+  <app-chart-heading [title]="title()" [angle]="angle()" [anchors]="anchors()" />
 
   @if (scissorsVm(); as vm) {
     <ul class="chart-block__legend chart-block__legend--top">
@@ -196,46 +187,10 @@
     <p class="chart-block__note">{{ note() }}</p>
   }
 
-  <div class="chart-block__foot">
-    <details class="chart-block__data">
-      <summary>{{ 'observatoire.seeData' | translate }}</summary>
-      <table class="chart-block__table">
-        <caption>{{ title() }}</caption>
-        <thead>
-          <tr>
-            @for (key of table().headKeys; track key) {
-              <th scope="col">{{ key | translate }}</th>
-            }
-          </tr>
-        </thead>
-        <tbody>
-          @for (row of table().rows; track $index) {
-            <tr>
-              @for (cell of row.cells; track $index) {
-                <td [class.chart-block__num]="cell.num">
-                  @if (cell.color) {
-                    <span class="chart-block__dot chart-c--{{ cell.color }}"></span>
-                  }
-                  {{ cell.text }}
-                </td>
-              }
-            </tr>
-          }
-        </tbody>
-      </table>
-    </details>
-
-    <span class="chart-block__sources">
-      <a class="chart-block__src" [href]="metric().source.url" target="_blank" rel="noopener">
-        <app-icon name="arrow-up-right" [size]="11" />
-        <span>{{ 'observatoire.source' | translate }} · {{ metric().source.label }} · {{ metric().source.date }}</span>
-      </a>
-      @if (metric().source2; as source2) {
-        <a class="chart-block__src" [href]="source2.url" target="_blank" rel="noopener">
-          <app-icon name="arrow-up-right" [size]="11" />
-          <span>{{ source2.label }} · {{ source2.date }}</span>
-        </a>
-      }
-    </span>
-  </div>
+  <app-chart-footer
+    [table]="table()"
+    [caption]="title()"
+    [source]="metric().source"
+    [source2]="metric().source2"
+  />
 </div>

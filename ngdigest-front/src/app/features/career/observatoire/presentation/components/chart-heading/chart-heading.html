@@ -1,0 +1,10 @@
+<h3 class="chart-heading__title">{{ title() }}</h3>
+<p class="chart-heading__angle">{{ angle() }}</p>
+
+@if (anchors(); as anchorList) {
+  <div class="chart-heading__anchors">
+    @for (anchor of anchorList; track anchor) {
+      <span class="chart-heading__anchor">{{ anchor }}</span>
+    }
+  </div>
+}

@@ -1,17 +1,14 @@
 @use "variables" as *;
 @use "colors" as *;
+@use "mixins" as *;
 
 :host {
   display: block;
   height: 100%;
 }
 
-// — Semantic colour keys → design tokens (never a raw hex in the template). —
-.chart-c--violet { --chart-color: #{$color-primary}; }
-.chart-c--blue { --chart-color: #{$color-primary-2}; }
-.chart-c--gold { --chart-color: #{$color-accent-gold}; }
-.chart-c--green { --chart-color: #{$color-score-high}; }
-.chart-c--muted { --chart-color: #{$color-text-muted}; }
+// — Semantic colour keys → design tokens (shared with the chart footer). —
+@include chart-color-keys;
 
 // — SVG mark roles consuming --chart-color. —
 .chart-bar { fill: var(--chart-color); }
@@ -55,53 +52,6 @@
   &--hero {
     border-color: $color-hairline-strong;
     background: linear-gradient(180deg, $color-surface, $color-bg-2);
-  }
-
-  &__title {
-    margin: 0;
-    font-family: $font-family-display;
-    font-weight: $font-weight-bold;
-    font-size: 20px;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  // Editorial angle — italic, with a gradient tick on the left.
-  &__angle {
-    position: relative;
-    margin: 0;
-    padding-left: 13px;
-    font-size: 14px;
-    font-style: italic;
-    line-height: 1.55;
-    color: $color-text-primary;
-
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 3px;
-      bottom: 3px;
-      width: 2px;
-      border-radius: 2px;
-      background: $gradient-hero;
-    }
-  }
-
-  &__anchors {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  &__anchor {
-    font-family: $font-family-mono;
-    font-size: 11.5px;
-    color: $color-text-secondary;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid $color-border;
-    border-radius: $radius-pill;
-    padding: 6px 12px;
   }
 
   &__soon {
@@ -226,12 +176,7 @@
   }
 
   &__dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    flex-shrink: 0;
-    border-radius: 3px;
-    background: var(--chart-color);
+    @include chart-legend-dot;
   }
 
   &__avg {
@@ -256,126 +201,6 @@
     font-size: 12px;
     line-height: 1.5;
     color: $color-text-muted;
-  }
-
-  // — Footer: data-table fallback + sources —
-  &__foot {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid $color-border;
-  }
-
-  &__data {
-    margin: 0;
-
-    summary {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: $font-family-mono;
-      font-size: 11.5px;
-      color: $color-text-muted;
-      cursor: pointer;
-      list-style: none;
-      transition: color 0.15s ease;
-
-      &::-webkit-details-marker {
-        display: none;
-      }
-
-      &::before {
-        content: "+";
-        font-weight: $font-weight-bold;
-        color: $color-primary;
-      }
-
-      &:hover {
-        color: $color-text-secondary;
-      }
-    }
-
-    &[open] summary::before {
-      content: "–";
-    }
-  }
-
-  &__table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 12px;
-    font-size: 12.5px;
-
-    caption {
-      text-align: left;
-      margin-bottom: 8px;
-      font-family: $font-family-mono;
-      font-size: 11.5px;
-      color: $color-text-muted;
-    }
-
-    th,
-    td {
-      text-align: left;
-      padding: 7px 10px;
-      border-bottom: 1px solid $color-border;
-    }
-
-    th {
-      font-family: $font-family-mono;
-      font-size: 11px;
-      font-weight: $font-weight-semibold;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: $color-text-muted;
-    }
-
-    td {
-      color: $color-text-secondary;
-    }
-  }
-
-  &__num {
-    font-family: $font-family-mono;
-    color: $color-text-primary;
-  }
-
-  &__sources {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-    margin-left: auto;
-    text-align: right;
-  }
-
-  &__src {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: $font-family-mono;
-    font-size: 10.5px;
-    letter-spacing: 0.03em;
-    color: $color-text-muted;
-    text-decoration: none;
-    transition: color 0.15s ease;
-
-    span {
-      border-bottom: 1px dotted $color-hairline-strong;
-      padding-bottom: 1px;
-    }
-
-    &:hover {
-      color: $color-primary;
-    }
-
-    &:hover span {
-      border-bottom-color: $color-primary;
-    }
   }
 }
 
@@ -423,11 +248,6 @@
 
     &__ring {
       max-width: 60%;
-    }
-
-    &__sources {
-      align-items: flex-start;
-      text-align: left;
     }
   }
 }

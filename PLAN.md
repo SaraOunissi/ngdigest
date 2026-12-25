@@ -4,6 +4,11 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Carte de graphique de l'Observatoire sous le budget SCSS — 25 décembre 2026 (branche `worker/2026-12-25-chart-footer`)
+
+Reste de l'audit du 18/12, point 3, sans changement visuel. `chart-block.scss` pesait 6,1 kB (budget 4 kB). En-tête (titre, angle, ancres) extrait dans `chart-heading`, pied (tableau de données accessible et sources datées) dans `chart-footer`, tous deux dans `observatoire/presentation/components/`. La puce d’ancre prend le jeton `$color-tag-bg` (même valeur que la couleur en dur d’avant) ; les clés de couleur `chart-c--*` et la pastille de légende deviennent les mixins `chart-color-keys` et `chart-legend-dot` (`_mixins.scss`), partagés par la carte et son pied. Plus aucun avertissement de budget pour `chart-block` ; restent les 4 feuilles listées ci-dessous.
+Vérifié en local : build de prod, captures pleine page de `/fr` et `/en/carriere/observatoire` (1 280 et 390 px, tableaux de données ouverts) identiques au pixel près avant/après. Non vérifié : ngdigest.co après déploiement.
+
 ## CV retiré du site — 18 décembre 2026 (branche `chore/remove-public-cv`)
 
 Demande de Sara du 18/12. `public/assets/cv/sara-ounissi-serpapi-application-EN.html` (CV avec numéro de téléphone, publié en mars pour la candidature SerpApi) était servi publiquement sur ngdigest.co, indexable (robots.txt ouvert). Fichier supprimé ; aucune page ni le sitemap n'y renvoyaient. À vérifier après déploiement : l'URL ne doit plus renvoyer le CV. Reste : l'historique Git public (voir « À reprendre », point 5) et un éventuel cache des moteurs.
@@ -14,7 +19,7 @@ Liste de petits chantiers où piocher lors d'un run sans autre priorité (demand
 
 1. **Throttler du back à vérifier.** `ThrottlerModule` (100 requêtes/min) s'appuie sur `req.ip` sans `trust proxy` : derrière le proxy Railway, tous les visiteurs partagent probablement le même compteur. Lire les journaux Railway (IP vues par l'API) ; si c'est le cas, régler `trust proxy` au bon nombre de sauts, puis seulement ajouter une limite dédiée au formulaire `POST /api/sources/suggest` (5/min).
 2. **Contrôler en prod le 401 de `POST /api/aggregator/trigger` sans clé** (non vérifié le 18/12, couvert par le test unitaire). À faire avec l'accord de Sara.
-3. **Budgets SCSS** : 5 feuilles au-dessus de 4 kB (`chart-block` 6,1 kB, observatoire, certifications, sources, angular-versions). Découper au prochain passage sur ces pages, sans refonte visuelle.
+3. **Budgets SCSS** : 4 feuilles au-dessus de 4 kB (angular-versions 5,1 kB, certifications 4,7 kB, observatoire 4,5 kB, sources 4,3 kB). Découper au prochain passage sur ces pages, sans refonte visuelle. `chart-block` traité le 25/12 (section ci-dessous).
 4. **SEO par route** : 21 effets presque identiques (`updateMeta(SEO_TITLES[lang]…)`). Seulement si on retouche le SEO : titre et description dans `data` des routes, un seul écouteur.
 5. **Historique Git** : le CV retiré le 18/12 reste lisible dans l'historique de ce dépôt public. Le réécrire est destructif (force-push sur `main`) : décision de Sara.
 

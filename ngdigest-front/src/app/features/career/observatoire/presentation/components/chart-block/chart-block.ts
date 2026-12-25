@@ -2,13 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { LanguageService } from '@core/services/language.service';
-import { IconComponent } from '@shared/components/icon/icon';
 import { LocalizedText } from '@shared/models/localized-text';
 import {
   ChartColor,
   ChartMetric,
   ChartSeries,
 } from '../../../domain/models/observatoire.model';
+import { ChartFooterComponent, ChartTable } from '../chart-footer/chart-footer';
+import { ChartHeadingComponent } from '../chart-heading/chart-heading';
 
 /** One point of an SVG scatter/line, in viewBox user units. */
 interface Point {
@@ -85,21 +86,10 @@ interface ScissorsVm {
   readonly width: number;
 }
 
-interface TableCell {
-  readonly text: string;
-  readonly color?: ChartColor;
-  readonly num?: boolean;
-}
-
-interface ChartTable {
-  readonly headKeys: readonly string[];
-  readonly rows: readonly { readonly cells: readonly TableCell[] }[];
-}
-
 /**
  * A reusable chart card: title + editorial angle + an inline SVG chart
  * (`bar` | `hbar` | `donut` | `scissors`) + an accessible `<details>` data
- * table + caveat note + dated source(s).
+ * table + caveat note + dated source(s) (the last two in `ChartFooterComponent`).
  *
  * Charts are hand-drawn SVG (no external library) so they render identically
  * during SSR/prerender — crawlers and social cards see the data, not an empty
@@ -108,7 +98,7 @@ interface ChartTable {
  */
 @Component({
   selector: 'app-chart-block',
-  imports: [TranslatePipe, IconComponent],
+  imports: [TranslatePipe, ChartHeadingComponent, ChartFooterComponent],
   templateUrl: './chart-block.html',
   styleUrl: './chart-block.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
