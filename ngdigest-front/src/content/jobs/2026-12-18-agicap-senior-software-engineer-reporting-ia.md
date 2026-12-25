@@ -21,7 +21,7 @@ stack:
   - LLM
   - GCP
 url: "https://jobs.lever.co/agicap/d6efbbb4-54e9-4a1e-b866-1bb7fdf01a23"
-scannedAt: 2026-12-18
+scannedAt: 2026-12-25
 status: active
 tags:
   - angular

@@ -4,6 +4,10 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Offres /jobs : revérification du 25/12/2026 — 25 décembre 2026 (branche `data/jobs-2026-12-25`)
+
+Données seules (allowlist kind jobs), veille hebdomadaire `pepites`. Vivantes revérifiées le 25/12 (`scannedAt`) : SerpApi FR, SerpApi JS (serpapi.com/careers, 100K – 125K), Agicap Reporting & IA (API Lever). Aucun ajout, aucune expirée. Board : 3 actives, 11 archivées.
+
 ## CV retiré du site — 18 décembre 2026 (branche `chore/remove-public-cv`)
 
 Demande de Sara du 18/12. `public/assets/cv/sara-ounissi-serpapi-application-EN.html` (CV avec numéro de téléphone, publié en mars pour la candidature SerpApi) était servi publiquement sur ngdigest.co, indexable (robots.txt ouvert). Fichier supprimé ; aucune page ni le sitemap n'y renvoyaient. À vérifier après déploiement : l'URL ne doit plus renvoyer le CV. Reste : l'historique Git public (voir « À reprendre », point 5) et un éventuel cache des moteurs.
