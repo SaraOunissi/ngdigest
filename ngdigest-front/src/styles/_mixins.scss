@@ -81,3 +81,23 @@
     transform: translateY(-3px);
   }
 }
+
+// Observatoire charts: semantic colour keys → design tokens (never a raw hex
+// in a template). Shared by the chart card and its footer data table.
+@mixin chart-color-keys {
+  .chart-c--violet { --chart-color: #{$color-primary}; }
+  .chart-c--blue { --chart-color: #{$color-primary-2}; }
+  .chart-c--gold { --chart-color: #{$color-accent-gold}; }
+  .chart-c--green { --chart-color: #{$color-score-high}; }
+  .chart-c--muted { --chart-color: #{$color-text-muted}; }
+}
+
+// Small square swatch filled with the current --chart-color.
+@mixin chart-legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: var(--chart-color);
+}

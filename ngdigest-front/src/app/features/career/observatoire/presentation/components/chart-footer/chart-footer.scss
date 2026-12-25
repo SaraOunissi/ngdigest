@@ -1,0 +1,140 @@
+@use "variables" as *;
+@use "colors" as *;
+@use "mixins" as *;
+
+// Pushed to the bottom of the chart card (flex column).
+:host {
+  display: block;
+  margin-top: auto;
+}
+
+@include chart-color-keys;
+
+.chart-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid $color-border;
+
+  &__data {
+    margin: 0;
+
+    summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: $font-family-mono;
+      font-size: 11.5px;
+      color: $color-text-muted;
+      cursor: pointer;
+      list-style: none;
+      transition: color 0.15s ease;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::before {
+        content: "+";
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+      }
+
+      &:hover {
+        color: $color-text-secondary;
+      }
+    }
+
+    &[open] summary::before {
+      content: "–";
+    }
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 12.5px;
+
+    caption {
+      text-align: left;
+      margin-bottom: 8px;
+      font-family: $font-family-mono;
+      font-size: 11.5px;
+      color: $color-text-muted;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 7px 10px;
+      border-bottom: 1px solid $color-border;
+    }
+
+    th {
+      font-family: $font-family-mono;
+      font-size: 11px;
+      font-weight: $font-weight-semibold;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: $color-text-muted;
+    }
+
+    td {
+      color: $color-text-secondary;
+    }
+  }
+
+  &__num {
+    font-family: $font-family-mono;
+    color: $color-text-primary;
+  }
+
+  &__dot {
+    @include chart-legend-dot;
+  }
+
+  &__sources {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    margin-left: auto;
+    text-align: right;
+  }
+
+  &__src {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: $font-family-mono;
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    color: $color-text-muted;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    span {
+      border-bottom: 1px dotted $color-hairline-strong;
+      padding-bottom: 1px;
+    }
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    &:hover span {
+      border-bottom-color: $color-primary;
+    }
+  }
+}
+
+@media (max-width: 620px) {
+  .chart-footer__sources {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

@@ -1,0 +1,42 @@
+<div class="chart-footer">
+  <details class="chart-footer__data">
+    <summary>{{ 'observatoire.seeData' | translate }}</summary>
+    <table class="chart-footer__table">
+      <caption>{{ caption() }}</caption>
+      <thead>
+        <tr>
+          @for (key of table().headKeys; track key) {
+            <th scope="col">{{ key | translate }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of table().rows; track $index) {
+          <tr>
+            @for (cell of row.cells; track $index) {
+              <td [class.chart-footer__num]="cell.num">
+                @if (cell.color) {
+                  <span class="chart-footer__dot chart-c--{{ cell.color }}"></span>
+                }
+                {{ cell.text }}
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </details>
+
+  <span class="chart-footer__sources">
+    <a class="chart-footer__src" [href]="source().url" target="_blank" rel="noopener">
+      <app-icon name="arrow-up-right" [size]="11" />
+      <span>{{ 'observatoire.source' | translate }} · {{ source().label }} · {{ source().date }}</span>
+    </a>
+    @if (source2(); as secondSource) {
+      <a class="chart-footer__src" [href]="secondSource.url" target="_blank" rel="noopener">
+        <app-icon name="arrow-up-right" [size]="11" />
+        <span>{{ secondSource.label }} · {{ secondSource.date }}</span>
+      </a>
+    }
+  </span>
+</div>
