@@ -6,7 +6,7 @@ Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
 ## Carte de graphique de l'Observatoire sous le budget SCSS — 25 décembre 2026 (branche `worker/2026-12-25-chart-footer`)
 
-Reste de l'audit du 18/12, point 3, sans changement visuel. `chart-block.scss` pesait 6,1 kB (budget 4 kB). En-tête (titre, angle, ancres) extrait dans `chart-heading`, pied (tableau de données accessible et sources datées) dans `chart-footer`, tous deux dans `observatoire/presentation/components/`. Les clés de couleur `chart-c--*` et la pastille de légende deviennent les mixins `chart-color-keys` et `chart-legend-dot` (`_mixins.scss`), partagés par la carte et son pied. Plus aucun avertissement de budget pour `chart-block` ; restent les 4 feuilles listées ci-dessous.
+Reste de l'audit du 18/12, point 3, sans changement visuel. `chart-block.scss` pesait 6,1 kB (budget 4 kB). En-tête (titre, angle, ancres) extrait dans `chart-heading`, pied (tableau de données accessible et sources datées) dans `chart-footer`, tous deux dans `observatoire/presentation/components/`. La puce d’ancre prend le jeton `$color-tag-bg` (même valeur que la couleur en dur d’avant) ; les clés de couleur `chart-c--*` et la pastille de légende deviennent les mixins `chart-color-keys` et `chart-legend-dot` (`_mixins.scss`), partagés par la carte et son pied. Plus aucun avertissement de budget pour `chart-block` ; restent les 4 feuilles listées ci-dessous.
 Vérifié en local : build de prod, captures pleine page de `/fr` et `/en/carriere/observatoire` (1 280 et 390 px, tableaux de données ouverts) identiques au pixel près avant/après. Non vérifié : ngdigest.co après déploiement.
 
 ## CV retiré du site — 18 décembre 2026 (branche `chore/remove-public-cv`)
