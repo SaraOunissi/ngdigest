@@ -4,6 +4,11 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Dépendances : audit rouge levé — 26 décembre 2026 (branche `chore/deps-audit-2026-12-26`, gardien de prod)
+
+Dependency Audit rouge sur les PR #48 et #49 (frontend et backend en échec, alertes déjà présentes sur `main`). Avis hauts : GHSA-wp8c-jm64-5g84 (`parse5` < 8.1.1, tiré par `@angular/build` et `jsdom`), GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762 (`domutils` ≤ 4.0.2, tiré par `beasties`), GHSA-6746-99mh-37fc et GHSA-26pv-57r2-4g6r (`axios` < 1.22.0, backend). Correctif ciblé : overrides `"parse5": "^8.1.1"` et `"domutils": "^4.1.2"` dans `ngdigest-front/package.json` (Angular reste en 22.2.4) ; backend : `npm audit fix --package-lock-only` (axios 1.20.0 → 1.23.0, sans `--force`).
+Vérifié en local : `npm audit --package-lock-only --audit-level=high` 0 haute/critique dans les deux dossiers (modérées restantes : 13 front, 19 back) ; ng test 246/246, build de prod OK ; jest backend 86/86. Non vérifié en production.
+
 ## Offres /jobs : revérification du 25/12/2026 — 25 décembre 2026 (branche `data/jobs-2026-12-25`)
 
 Données seules (allowlist kind jobs), veille hebdomadaire `pepites`. Vivantes revérifiées le 25/12 (`scannedAt`) : SerpApi FR, SerpApi JS (serpapi.com/careers, 100K – 125K), Agicap Reporting & IA (API Lever). Aucun ajout, aucune expirée. Board : 3 actives, 11 archivées.
