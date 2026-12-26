@@ -4,6 +4,11 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Dépendances : audit rouge levé — 26 décembre 2026 (branche `chore/deps-audit-2026-12-26`, gardien de prod)
+
+Dependency Audit rouge sur les PR #48 et #49 (frontend et backend en échec, alertes déjà présentes sur `main`). Avis hauts : GHSA-wp8c-jm64-5g84 (`parse5` < 8.1.1, tiré par `@angular/build` et `jsdom`), GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762 (`domutils` ≤ 4.0.2, tiré par `beasties`), GHSA-6746-99mh-37fc et GHSA-26pv-57r2-4g6r (`axios` < 1.22.0, backend). Correctif ciblé : overrides `"parse5": "^8.1.1"` et `"domutils": "^4.1.2"` dans `ngdigest-front/package.json` (Angular reste en 22.2.4) ; backend : `npm audit fix --package-lock-only` (axios 1.20.0 → 1.23.0, sans `--force`).
+Vérifié en local : `npm audit --package-lock-only --audit-level=high` 0 haute/critique dans les deux dossiers (modérées restantes : 13 front, 19 back) ; ng test 246/246, build de prod OK ; jest backend 86/86. Non vérifié en production.
+
 ## CV retiré du site — 18 décembre 2026 (branche `chore/remove-public-cv`)
 
 Demande de Sara du 18/12. `public/assets/cv/sara-ounissi-serpapi-application-EN.html` (CV avec numéro de téléphone, publié en mars pour la candidature SerpApi) était servi publiquement sur ngdigest.co, indexable (robots.txt ouvert). Fichier supprimé ; aucune page ni le sitemap n'y renvoyaient. À vérifier après déploiement : l'URL ne doit plus renvoyer le CV. Reste : l'historique Git public (voir « À reprendre », point 5) et un éventuel cache des moteurs.
