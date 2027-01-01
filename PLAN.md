@@ -7,6 +7,10 @@ Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 ## Offres /jobs : board du 01/01/2027 — 1er janvier 2027 (branche `data/jobs-2027-01-01`)
 
 Données seules (allowlist kind jobs), veille hebdomadaire `pepites`. Ajoutée : Dougs Software Engineer Squad Compta Engagement (Angular + NestJS, 100 % à distance, 50-55 k€). Réactivée : Dougs Software Engineer Fullstack Cross-functional (republiée sous une nouvelle URL, 45-55 k€). Expirée : Agicap Reporting & IA (404 sur Lever, absente de l'API). Revérifiées vivantes : SerpApi FR, SerpApi JS. Board : 4 actives, 11 archivées.
+## Dépendances : js-yaml corrigé — 1er janvier 2027 (branche `chore/deps-audit-2027-01-01`)
+
+Dependency Audit rouge sur la PR #51 (frontend et backend, alerte déjà présente sur `main`) : GHSA-2xrw-5p2q-h55j, `js-yaml` 3.0.0–3.15.2 et 4.0.0–4.3.2 (tiré par `gray-matter`, `@eslint/eslintrc`, `cosmiconfig`, `@istanbuljs/load-nyc-config`). Correctif minimal : `npm update js-yaml --package-lock-only` dans les deux dossiers (3.15.3 et 4.3.3), seuls les lockfiles changent.
+Vérifié en local : `npm audit --package-lock-only --audit-level=high` 0 haute/critique dans les deux dossiers ; front : ng test 246/246, test:scripts 81/81, `generate-jobs-data` identique ; back : jest 86/86, lint OK. Non vérifié en production.
 
 ## Dépendances : audit rouge levé — 26 décembre 2026 (branche `chore/deps-audit-2026-12-26`, gardien de prod)
 
