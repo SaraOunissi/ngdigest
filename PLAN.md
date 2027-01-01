@@ -4,6 +4,10 @@ Ce fichier est l’unique état d’avancement technique du dépôt. NgDigest re
 veille Angular, les contenus carrière, les offres sélectionnées et l’Observatoire.
 Le code actif se trouve dans `ngdigest-front/` et `ngdigest-back/`.
 
+## Offres /jobs : board du 01/01/2027 — 1er janvier 2027 (branche `data/jobs-2027-01-01`)
+
+Données seules (allowlist kind jobs), veille hebdomadaire `pepites`. Ajoutée : Dougs Software Engineer Squad Compta Engagement (Angular + NestJS, 100 % à distance, 50-55 k€). Réactivée : Dougs Software Engineer Fullstack Cross-functional (republiée sous une nouvelle URL, 45-55 k€). Expirée : Agicap Reporting & IA (404 sur Lever, absente de l'API). Revérifiées vivantes : SerpApi FR, SerpApi JS. Board : 4 actives, 11 archivées.
+
 ## Dépendances : audit rouge levé — 26 décembre 2026 (branche `chore/deps-audit-2026-12-26`, gardien de prod)
 
 Dependency Audit rouge sur les PR #48 et #49 (frontend et backend en échec, alertes déjà présentes sur `main`). Avis hauts : GHSA-wp8c-jm64-5g84 (`parse5` < 8.1.1, tiré par `@angular/build` et `jsdom`), GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762 (`domutils` ≤ 4.0.2, tiré par `beasties`), GHSA-6746-99mh-37fc et GHSA-26pv-57r2-4g6r (`axios` < 1.22.0, backend). Correctif ciblé : overrides `"parse5": "^8.1.1"` et `"domutils": "^4.1.2"` dans `ngdigest-front/package.json` (Angular reste en 22.2.4) ; backend : `npm audit fix --package-lock-only` (axios 1.20.0 → 1.23.0, sans `--force`).
