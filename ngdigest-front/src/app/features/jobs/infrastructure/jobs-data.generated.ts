@@ -22,7 +22,7 @@ export const JOBS_DATA: readonly Job[] = [
       "DevRel"
     ],
     "url": "https://serpapi.com/careers/french-developer-advocate",
-    "scannedAt": "2026-12-25",
+    "scannedAt": "2027-01-01",
     "status": "active",
     "tags": [
       "devrel",
@@ -57,7 +57,7 @@ export const JOBS_DATA: readonly Job[] = [
       "DevRel"
     ],
     "url": "https://serpapi.com/careers/javascript-developer-advocate",
-    "scannedAt": "2026-12-25",
+    "scannedAt": "2027-01-01",
     "status": "active",
     "tags": [
       "devrel",
@@ -72,6 +72,42 @@ export const JOBS_DATA: readonly Job[] = [
     "editorialNoteEn": "The work is concrete: maintain the JS SDK, build example projects, improve the\ndocs, speak at meetups and conferences. No framework is imposed: « Solid\nexperience with Javascript is required ». Customers named: Nvidia, Shopify,\nPerplexity, Adobe, Samsung. Outside Austin, TX, hiring is as an independent\ncontractor. In exchange: fully async, flexible hours, an explicitly\nneurodivergent-friendly environment. Profit share sits on top of the base range.\n",
     "locationEn": "Remote-first — open worldwide",
     "salaryEn": "$100,000 – $125,000/year + profit share (independent contractor)"
+  },
+  {
+    "slug": "dougs-software-engineer-fullstack-cross-functional",
+    "title": "Software Engineer Fullstack — Équipe transverse (Cross-functional)",
+    "company": "Dougs",
+    "companyLogo": "",
+    "type": "CDI",
+    "remote": "100",
+    "zone": "FR",
+    "location": "France — 100 % à distance (bureaux à Bron, près de Lyon)",
+    "language": "fr",
+    "salary": "45 000 – 55 000 €/an",
+    "tjm": null,
+    "stack": [
+      "Angular",
+      "Node.js",
+      "TypeScript",
+      "SQL",
+      "GCP"
+    ],
+    "url": "https://careers.dougs.fr/jobs/8957212-software-engineer-fullstack-cross-functional-team-h-f",
+    "scannedAt": "2027-01-01",
+    "status": "active",
+    "tags": [
+      "angular",
+      "remote-france",
+      "salaire-affiche",
+      "nodejs",
+      "fintech"
+    ],
+    "editorialHook": "Le poste de Dougs le plus accessible : 2 ans d'expérience suffisent, 100 % télétravail, 45-55 k€ affichés, Angular + Node.js TypeScript.",
+    "editorialNote": "Équipe transverse chez Dougs (cabinet d'expertise comptable en ligne, produit\ndéveloppé en interne, plus de 90 ingénieurs) : les développeurs travaillent avec\nles « Operation Specialists » pour transformer leurs processus métier\n(comptabilité, juridique, social) en outils. Stack écrite dans l'annonce :\n« Angular et Node.js (TypeScript) », hébergée sur GCP. Le statut est affiché sur\nla fiche : « Entièrement à distance », avec « en télétravail partiel ou à\n100 %, tout est possible ». Rémunération : 45 000 à 55 000 € par an, CDI.\nPrérequis : 2 ans d'expérience, bonne pratique de Node.js/TypeScript, SQL ;\nAngular est cité comme « tu connais Angular ». Réserve honnête : le poste est\nplus back que front, et il vise un niveau intermédiaire plutôt que senior.\nL'équipe recrute aussi pour s'outiller avec l'IA (agents, assistants de code),\n« à juste dose ». Republiée fin décembre 2026 sous une nouvelle adresse, avec le\nmême statut « Entièrement à distance ». Process : visio RH, visio technique,\ntest à la maison, débrief.\n",
+    "editorialHookEn": "The most accessible role at Dougs: 2 years of experience is enough, fully remote, €45-55k posted, Angular + Node.js TypeScript.",
+    "editorialNoteEn": "Cross-functional team at Dougs (online accounting firm, product built in-house,\n90+ engineers): developers work alongside \"Operation Specialists\" to turn their\nbusiness processes (accounting, legal, payroll) into tools. Stack stated in the\nad: \"Angular and Node.js (TypeScript)\", hosted on GCP. The status is on the\nposting: « fully remote », plus « partial or 100 % remote, anything is\npossible ». Pay: €45,000 to €55,000 a year, permanent contract. Requirements:\n2 years of experience, solid Node.js/TypeScript, SQL; Angular is phrased as\n\"you know Angular\". Honest caveat: the role leans back-end and targets\nmid-level rather than senior. The team is also tooling up with AI (agents,\ncoding assistants), \"in the right dose\". Republished in late December 2026\nunder a new URL, with the same « fully remote » status. Process: HR call,\ntechnical call, take-home test, debrief.\n",
+    "locationEn": "France — fully remote (offices in Bron, near Lyon)",
+    "salaryEn": "€45,000 – €55,000/year"
   },
   {
     "slug": "agicap-senior-software-engineer-reporting-ia",
@@ -95,8 +131,8 @@ export const JOBS_DATA: readonly Job[] = [
       "GCP"
     ],
     "url": "https://jobs.lever.co/agicap/d6efbbb4-54e9-4a1e-b866-1bb7fdf01a23",
-    "scannedAt": "2026-12-25",
-    "status": "active",
+    "scannedAt": "2027-01-01",
+    "status": "expired",
     "tags": [
       "angular",
       "remote-france",
@@ -111,6 +147,42 @@ export const JOBS_DATA: readonly Job[] = [
     "editorialNoteEn": "Agicap builds cash-management software for mid-sized companies (8,000\ncustomers, 600 people, €145M raised, HQ in Lyon Vaise): a product company, not\na consultancy. The role sits on Reporting, the dashboards finance teams use\nevery day, where you ask for a chart in plain language and the assistant builds\nit. The posting says « Full remote ou Hybride (Lyon/Paris), venues à Lyon non\nobligatoires » (full remote or hybrid, trips to Lyon optional). Stack: C# .NET\n10, Angular 20, TypeScript, PostgreSQL and SQL Server, Python, LLMs, on GCP,\nwith daily production releases; Claude Code is part of how the team codes.\nPosted range: €60,000 – €70,000 per year.\nThe caveat, said plainly: this is a product- and AI-oriented full-stack role,\nthe back end is .NET and Angular is only part of it. The posting says you don't\nneed to know everything on day one. Process: a motivation interview, a 2-hour\npair programming session, a 2-hour code review. The role and interviews are in French.\n",
     "locationEn": "France — full remote or hybrid Lyon/Paris",
     "salaryEn": "€60,000 – €70,000/year"
+  },
+  {
+    "slug": "dougs-software-engineer-squad-compta-engagement",
+    "title": "Software Engineer, Squad Compta Engagement",
+    "company": "Dougs",
+    "companyLogo": "",
+    "type": "CDI",
+    "remote": "100",
+    "zone": "FR",
+    "location": "France, 100 % à distance (bureaux à Bron, près de Lyon)",
+    "language": "fr",
+    "salary": "50 000 – 55 000 €/an",
+    "tjm": null,
+    "stack": [
+      "Angular",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "GCP"
+    ],
+    "url": "https://careers.dougs.fr/jobs/8957226-software-engineer-squad-compta-engagement-h-f",
+    "scannedAt": "2027-01-01",
+    "status": "active",
+    "tags": [
+      "angular",
+      "remote-france",
+      "salaire-affiche",
+      "nestjs",
+      "fintech"
+    ],
+    "editorialHook": "La compta des plus gros clients de Dougs : CDI, 100 % télétravail, 50-55 k€ affichés, Angular au front et NestJS au back, avec deux experts Angular en appui.",
+    "editorialNote": "Dougs (cabinet d'expertise comptable en ligne et fintech, produit développé en\ninterne, plus de 50 000 entrepreneurs accompagnés) recrute dans la Squad Compta\nEngagement, qui gère la comptabilité de ses plus grandes entreprises clientes :\nconformité, fiabilité, automatisation. Stack écrite dans l'annonce : NestJS et\nPostgreSQL côté back, Angular côté front, cloud GCP, méthode inspirée de Shape\nUp. Statut sur la fiche : « Entièrement à distance », avec « en télétravail\npartiel ou à 100 %, tout est possible ». Rémunération affichée : 50 000 à\n55 000 € par an en CDI. Prérequis : au moins 5 ans d'expérience web, Node.js,\nTypeScript et PostgreSQL solides, envie de DDD et de Clean Code. L'équipe est\npetite (une PM, deux développeurs, un lead) et s'appuie sur deux experts\nAngular transverses. Réserve honnête : le profil demandé est fullstack à\ndominante Node, et la fourchette est serrée pour 5 ans d'expérience. Process :\nvisio talent, team fit, test technique à la maison, débrief.\n",
+    "editorialHookEn": "Accounting for Dougs' largest customers: permanent contract, fully remote, €50-55k posted, Angular front end and NestJS back end, backed by two Angular experts.",
+    "editorialNoteEn": "Dougs (online accounting firm and fintech, product built in-house, 50,000+\nentrepreneurs served) is hiring for its Compta Engagement squad, which handles\naccounting for its largest business customers: compliance, reliability,\nautomation. Stack stated in the posting: NestJS and PostgreSQL on the back end,\nAngular on the front end, GCP, and a Shape Up-inspired method. Status on the\nposting: « fully remote », plus « partial or 100 % remote, anything is\npossible ». Posted pay: €50,000 to €55,000 a year, permanent contract.\nRequirements: at least 5 years of web experience, solid Node.js, TypeScript and\nPostgreSQL, and an interest in DDD and Clean Code. The team is small (a PM, two\nengineers, a lead) and works with two cross-team Angular experts. Honest caveat:\nthe profile is fullstack with a Node focus, and the range is tight for 5 years\nof experience. Process: talent call, team fit, take-home test, debrief. The role\nand interviews are in French.\n",
+    "locationEn": "France, fully remote (offices in Bron, near Lyon)",
+    "salaryEn": "€50,000 – €55,000/year"
   },
   {
     "slug": "dougs-senior-software-engineer-portail-facturation",
@@ -257,42 +329,6 @@ export const JOBS_DATA: readonly Job[] = [
     "editorialNoteEn": "Dougs (online accounting firm, product built in-house, 40,000+ clients) is\nopening a new squad in its Core Accounting domain. Stack stated in the posting:\nNestJS and PostgreSQL on the back end, Angular on the front end, GCP, and a\nShape Up-inspired method. Status on the posting: « fully remote », plus\n« partial or 100 % remote, anything is possible ». Posted pay: €50,000 to\n€55,000 a year, permanent contract. Requirements: at least 8 years of web\nexperience, solid Node.js/TypeScript and PostgreSQL, and recent Senior or Lead\nexperience. Honest caveat: the profile is fullstack with a Node focus, and the\nrange is tight for that level of experience. Upside: you start a squad with a\nPM, working directly with the accountants who use the product. Process: talent\ncall, team fit, technical test, debrief.\n",
     "locationEn": "France, fully remote (offices in Bron, near Lyon)",
     "salaryEn": "€50,000 – €55,000/year"
-  },
-  {
-    "slug": "dougs-software-engineer-fullstack-cross-functional",
-    "title": "Software Engineer Fullstack — Équipe transverse (Cross-functional)",
-    "company": "Dougs",
-    "companyLogo": "",
-    "type": "CDI",
-    "remote": "100",
-    "zone": "FR",
-    "location": "France — 100 % à distance (bureaux à Bron, près de Lyon)",
-    "language": "fr",
-    "salary": "45 000 – 55 000 €/an",
-    "tjm": null,
-    "stack": [
-      "Angular",
-      "Node.js",
-      "TypeScript",
-      "SQL",
-      "GCP"
-    ],
-    "url": "https://careers.dougs.fr/jobs/8522718-software-engineer-fullstack-cross-functional-team-h-f",
-    "scannedAt": "2026-11-02",
-    "status": "expired",
-    "tags": [
-      "angular",
-      "remote-france",
-      "salaire-affiche",
-      "nodejs",
-      "fintech"
-    ],
-    "editorialHook": "Le poste de Dougs le plus accessible : 3 ans d'expérience suffisent, 100 % télétravail, 45-55 k€ affichés, Angular + Node.js TypeScript.",
-    "editorialNote": "Équipe transverse chez Dougs (cabinet d'expertise comptable en ligne, produit\ndéveloppé en interne, plus de 90 ingénieurs) : les développeurs travaillent avec\nles « Operation Specialists » pour transformer leurs processus métier\n(comptabilité, juridique, social) en outils. Stack écrite dans l'annonce :\n« Angular et Node.js (TypeScript) », hébergée sur GCP. Le statut est affiché sur\nla fiche : « Entièrement à distance », avec « en télétravail partiel ou à\n100 %, tout est possible ». Rémunération : 45 000 à 55 000 € par an, CDI.\nPrérequis : 3 ans d'expérience, bonne pratique de Node.js/TypeScript, SQL ;\nAngular est cité comme « tu connais Angular ». Réserve honnête : le poste est\nplus back que front, et il vise un niveau intermédiaire plutôt que senior.\nÉcrit en octobre : l'annonce avait été vue dès le 09/10 mais écartée une semaine\npour une formulation de remote jugée ambiguë ; la fiche affiche pourtant le\nstatut « Entièrement à distance » sans réserve. Process : visio RH, visio\ntechnique, test à la maison, débrief.\n",
-    "editorialHookEn": "The most accessible role at Dougs: 3 years of experience is enough, fully remote, €45-55k posted, Angular + Node.js TypeScript.",
-    "editorialNoteEn": "Cross-functional team at Dougs (online accounting firm, product built in-house,\n90+ engineers): developers work alongside \"Operation Specialists\" to turn their\nbusiness processes (accounting, legal, payroll) into tools. Stack stated in the\nad: \"Angular and Node.js (TypeScript)\", hosted on GCP. The status is on the\nposting: « fully remote », plus « partial or 100 % remote, anything is\npossible ». Pay: €45,000 to €55,000 a year, permanent contract. Requirements:\n3 years of experience, solid Node.js/TypeScript, SQL; Angular is phrased as\n\"you know Angular\". Honest caveat: the role leans back-end and targets\nmid-level rather than senior. The ad was first seen on 09/10 but set aside for a\nweek over remote wording judged ambiguous; the posting nonetheless shows the\nstatus « fully remote » without reservation. Process: HR call, technical call,\ntake-home test, debrief.\n",
-    "locationEn": "France — fully remote (offices in Bron, near Lyon)",
-    "salaryEn": "€45,000 – €55,000/year"
   },
   {
     "slug": "recrulab-developpeur-frontend-saas",
